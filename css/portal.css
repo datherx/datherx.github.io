@@ -1647,6 +1647,9 @@ textarea {
   .navegacion {
     display: none;
   }
+  .cinta {
+    display: none;
+  }
   .cabecera .boton-github {
     margin-left: auto;
   }
