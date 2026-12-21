@@ -1650,6 +1650,9 @@ textarea {
   .cinta {
     display: none;
   }
+  .hero-linea-horizonte {
+    display: none;
+  }
   .cabecera .boton-github {
     margin-left: auto;
   }

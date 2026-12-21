@@ -376,7 +376,7 @@ def verificar_404() -> None:
                 continue
             if valor == "/":
                 continue
-            destino = RAIZ / valor.lstrip("/")
+            destino = RAIZ / valor.split("#", 1)[0].split("?", 1)[0].lstrip("/")
             if not destino.exists():
                 rotos.append(valor)
         elif valor.startswith("#"):
