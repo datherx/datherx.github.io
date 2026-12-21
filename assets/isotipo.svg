@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="56" fill="#0B0B0C"/>
+  <!-- barra de oro: la pieza que sostiene todo -->
+  <path d="M64 64 L192 192" stroke="#C9A227" stroke-width="30" stroke-linecap="butt"/>
+  <!-- barra hueso partida: la pieza que falta -->
+  <path d="M192 64 L142 114" stroke="#F2F0EB" stroke-width="30" stroke-linecap="butt"/>
+  <path d="M114 142 L64 192" stroke="#F2F0EB" stroke-width="30" stroke-linecap="butt"/>
+</svg>

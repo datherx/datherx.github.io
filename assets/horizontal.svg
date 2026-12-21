@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256" width="960" height="256">
+  <rect width="960" height="256" fill="#0B0B0C"/>
+  <g transform="translate(32,32)">
+    <rect width="192" height="192" rx="42" fill="none" stroke="#C9A227" stroke-opacity="0.35" stroke-width="1.5"/>
+    <path d="M48 48 L144 144" stroke="#C9A227" stroke-width="22"/>
+    <path d="M144 48 L107 85" stroke="#F2F0EB" stroke-width="22"/>
+    <path d="M85 107 L48 144" stroke="#F2F0EB" stroke-width="22"/>
+  </g>
+  <text x="288" y="158" font-family="Space Grotesk, Inter, Helvetica Neue, Arial, sans-serif"
+        font-size="96" font-weight="600" letter-spacing="-2" fill="#F2F0EB">Dather<tspan fill="#C9A227">X</tspan></text>
+  <text x="292" y="200" font-family="Inter, Helvetica Neue, Arial, sans-serif"
+        font-size="22" letter-spacing="6" fill="#6B6B70">EL SISTEMA QUE AÚN NO EXISTE</text>
+</svg>

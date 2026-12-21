@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DatherX — Tres proyectos, un mismo horizonte</title>
+<meta name="description" content="DatherX OS, DatherX Academia y MONARCA: software libre, hecho en México y en español de México. Sin anuncios, sin compras y sin rastrearte.">
+<meta name="author" content="DatherX">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="alternate" hreflang="es-MX" href="https://datherx.github.io/">
+<link rel="alternate" hreflang="x-default" href="https://datherx.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DatherX">
+<meta property="og:url" content="https://datherx.github.io/">
+<meta property="og:title" content="DatherX — Tres proyectos, un mismo horizonte">
+<meta property="og:description" content="DatherX OS, DatherX Academia y MONARCA: software libre, hecho en México y en español de México. Sin anuncios, sin compras y sin rastrearte.">
+<meta property="og:image" content="https://datherx.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DatherX: tres proyectos, un mismo horizonte">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DatherX_MX">
+<meta name="twitter:title" content="DatherX — Tres proyectos, un mismo horizonte">
+<meta name="twitter:description" content="DatherX OS, DatherX Academia y MONARCA: software libre, hecho en México y en español de México.">
+<meta name="twitter:image" content="https://datherx.github.io/assets/og.png">
+
+<link rel="icon" href="assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/isotipo-180.png">
+<link rel="stylesheet" href="css/portal.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="js/portal.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "DatherX",
+  "url": "https://datherx.github.io/",
+  "inLanguage": "es-MX",
+  "description": "DatherX OS, DatherX Academia y MONARCA: software libre, hecho en México y en español de México.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "DatherX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://datherx.github.io/assets/isotipo.svg"
+    },
+    "sameAs": ["https://github.com/datherx"]
+  }
+}
+</script>
+</head>
+<body>
+
+<a class="saltar" href="#proyectos">Saltar a los proyectos</a>
+
+<header class="cabecera" id="cabecera">
+  <div class="contenedor cabecera-fila">
+    <a class="marca" href="#inicio" aria-label="DatherX, volver al inicio">
+      <svg class="marca-icono" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+        <rect x="4" y="4" width="248" height="248" rx="56" fill="#111113" stroke="#C9A227" stroke-opacity=".28" stroke-width="5"/>
+        <path d="M64 64 L192 192" stroke="#C9A227" stroke-width="26"/>
+        <path d="M192 64 L142 114" stroke="#F2F0EB" stroke-width="26"/>
+        <path d="M114 142 L64 192" stroke="#F2F0EB" stroke-width="26"/>
+      </svg>
+      <span class="marca-texto">Dather<span>X</span></span>
+    </a>
+
+    <nav class="navegacion" aria-label="Secciones del portal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#principios">Principios</a>
+      <a href="#codigo">Código</a>
+    </nav>
+
+    <a class="boton boton-mini boton-fantasma boton-github" href="https://github.com/datherx">
+      <span>GitHub</span>
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+  </div>
+  <div class="cabecera-progreso" aria-hidden="true"><span id="progreso"></span></div>
+</header>
+
+<main id="contenido">
+
+<section class="hero" id="inicio" aria-labelledby="titulo-hero">
+  <div class="hero-fondo" aria-hidden="true">
+    <canvas id="horizonte"></canvas>
+    <div class="hero-linea-horizonte"></div>
+    <div class="hero-rejilla"></div>
+    <svg class="hero-mariposa" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="hero-ala" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F0D58A" stop-opacity=".55"/>
+          <stop offset=".55" stop-color="#C9A227" stop-opacity=".28"/>
+          <stop offset="1" stop-color="#C9A227" stop-opacity=".08"/>
+        </linearGradient>
+      </defs>
+      <g class="hero-mariposa-alas">
+        <path d="M60 48 C48 28 28 10 10 12 C4 30 16 48 38 54 C46 56 54 54 60 52 Z" fill="url(#hero-ala)" stroke="#F0D58A" stroke-width=".9" stroke-opacity=".8"/>
+        <path d="M60 48 C72 28 92 10 110 12 C116 30 104 48 82 54 C74 56 66 54 60 52 Z" fill="url(#hero-ala)" stroke="#F0D58A" stroke-width=".9" stroke-opacity=".8"/>
+        <path d="M60 52 C48 60 36 76 40 88 C50 88 58 74 60 58 Z" fill="url(#hero-ala)" stroke="#F0D58A" stroke-width=".9" stroke-opacity=".7"/>
+        <path d="M60 52 C72 60 84 76 80 88 C70 88 62 74 60 58 Z" fill="url(#hero-ala)" stroke="#F0D58A" stroke-width=".9" stroke-opacity=".7"/>
+        <path d="M58 44 C52 38 46 33 40 31 M62 44 C68 38 74 33 80 31" fill="none" stroke="#F0D58A" stroke-width=".7" stroke-opacity=".5"/>
+      </g>
+      <path d="M60 38 C63 46 63 58 60 72 C57 58 57 46 60 38 Z" fill="#F2F0EB" opacity=".9"/>
+      <path d="M58 40 C54 32 50 27 46 24 M62 40 C66 32 70 27 74 24" fill="none" stroke="#F2F0EB" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="46" cy="24" r="1.2" fill="#F0D58A"/>
+      <circle cx="74" cy="24" r="1.2" fill="#F0D58A"/>
+    </svg>
+    <div class="hero-grano"></div>
+  </div>
+
+  <div class="contenedor hero-contenido">
+    <p class="sobrelinea entrada" style="--retraso:.05s">DatherX · Hecho en México</p>
+    <h1 id="titulo-hero" class="entrada" style="--retraso:.14s">Tres proyectos.<br><em>Un mismo horizonte.</em></h1>
+    <p class="hero-texto entrada" style="--retraso:.26s">DatherX OS, DatherX Academia y MONARCA. Tres productos independientes con una misma convicción: el software puede ser libre, cuidado y en español de México. Sin anuncios, sin compras, sin rastrearte.</p>
+    <div class="hero-acciones entrada" style="--retraso:.38s">
+      <a class="boton boton-oro" href="#proyectos">
+        Explorar los proyectos
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+      <a class="boton boton-fantasma" href="https://github.com/datherx">
+        Código en GitHub
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+    <ul class="hero-sellos entrada" style="--retraso:.5s" aria-label="Principios de DatherX">
+      <li>Libre · GPL-3.0</li>
+      <li>Sin anuncios</li>
+      <li>Sin telemetría</li>
+    </ul>
+  </div>
+
+  <a class="hero-bajar" href="#proyectos" aria-label="Bajar a los proyectos">
+    <span class="hero-bajar-linea" aria-hidden="true"></span>
+  </a>
+</section>
+
+<div class="cinta" aria-hidden="true">
+  <div class="cinta-pista">
+    <div class="cinta-grupo">
+      <span>Libre de verdad</span><i></i>
+      <span>Hecho en México</span><i></i>
+      <span>En español de México</span><i></i>
+      <span>Sin anuncios</span><i></i>
+      <span>Sin compras</span><i></i>
+      <span>Sin telemetría</span><i></i>
+      <span>Offline primero</span><i></i>
+    </div>
+    <div class="cinta-grupo">
+      <span>Libre de verdad</span><i></i>
+      <span>Hecho en México</span><i></i>
+      <span>En español de México</span><i></i>
+      <span>Sin anuncios</span><i></i>
+      <span>Sin compras</span><i></i>
+      <span>Sin telemetría</span><i></i>
+      <span>Offline primero</span><i></i>
+    </div>
+  </div>
+</div>
+
+<section class="seccion proyectos" id="proyectos" aria-labelledby="titulo-proyectos">
+  <div class="contenedor">
+    <header class="seccion-cabeza" data-reveal>
+      <p class="sobrelinea">01 — Proyectos</p>
+      <h2 id="titulo-proyectos">Tres horizontes.<br><span>Un mismo origen.</span></h2>
+      <p class="seccion-intro">Cada proyecto crece por su lado y se publica cuando está listo. Estos son los tres, con su estado real —sin promesas infladas—.</p>
+    </header>
+
+    <div class="proyectos-lista">
+
+      <article class="proyecto" data-reveal aria-labelledby="titulo-os">
+        <div class="proyecto-info">
+          <p class="proyecto-meta"><span class="proyecto-num">01</span><span class="proyecto-tipo">Sistema operativo</span></p>
+          <h3 class="proyecto-titulo" id="titulo-os">DatherX <span>OS</span></h3>
+          <p class="proyecto-lema">El sistema que aún no existe, ya en camino.</p>
+          <p class="proyecto-texto">Un sistema operativo mexicano, en español de México y libre. La 0.4.0 «Obsidiana» ya está publicada sobre Debian 13; la 0.5 «Ámbar» se está construyendo desde cero sobre Linux From Scratch.</p>
+          <p class="proyecto-etiquetas">
+            <span class="etiqueta etiqueta-viva"><i aria-hidden="true"></i>0.4.0 «Obsidiana» publicada</span>
+            <span class="etiqueta">0.5 «Ámbar» en desarrollo</span>
+            <span class="etiqueta">GPL-3.0</span>
+          </p>
+          <a class="enlace-proyecto" href="https://datherx.github.io/datherx/">
+            Conocer DatherX OS
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <div class="proyecto-arte">
+          <div class="arte arte-os" aria-hidden="true">
+            <div class="os-ventana">
+              <div class="os-barra">
+                <span class="os-puntos"><i></i><i></i><i></i></span>
+                <span class="os-barra-titulo">DatherX OS</span>
+                <span class="os-barra-version">0.4.0 «Obsidiana»</span>
+              </div>
+              <div class="os-pantalla">
+                <div class="os-brillo"></div>
+                <svg class="os-x" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                  <path d="M90 90 L310 310" stroke="#C9A227" stroke-width="34" opacity=".5"/>
+                  <path d="M310 90 L201 199" stroke="#F2F0EB" stroke-width="34" opacity=".32"/>
+                  <path d="M199 201 L90 310" stroke="#F2F0EB" stroke-width="34" opacity=".32"/>
+                </svg>
+                <div class="os-marca-menor">
+                  <svg class="os-mini" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                    <path d="M64 64 L192 192" stroke="#C9A227" stroke-width="26"/>
+                    <path d="M192 64 L142 114" stroke="#F2F0EB" stroke-width="26"/>
+                    <path d="M114 142 L64 192" stroke="#F2F0EB" stroke-width="26"/>
+                  </svg>
+                  <div>
+                    <span class="os-nombre">Dather<span>X</span></span>
+                    <span class="os-lema">El sistema que aún no existe</span>
+                  </div>
+                </div>
+                <div class="os-tarjeta">
+                  <i class="os-punto"></i>
+                  <div>
+                    <strong>0.4.0 «Obsidiana»</strong>
+                    <small>Publicada · Debian 13</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="proyecto proyecto-invertido" data-reveal aria-labelledby="titulo-academia">
+        <div class="proyecto-info">
+          <p class="proyecto-meta"><span class="proyecto-num">02</span><span class="proyecto-tipo">Educación abierta</span></p>
+          <h3 class="proyecto-titulo" id="titulo-academia">DatherX <span>Academia</span></h3>
+          <p class="proyecto-lema">Aprender investigando, no memorizando.</p>
+          <p class="proyecto-texto">Una biblioteca escolar viva: 23 fichas de 8 materias, con fuentes verificables, conexiones entre temas y rutas de estudio. Sin cuentas, sin base de datos y sin IA. Solo conocimiento que se puede comprobar.</p>
+          <p class="proyecto-etiquetas">
+            <span class="etiqueta etiqueta-viva"><i aria-hidden="true"></i>23 fichas · 8 materias</span>
+            <span class="etiqueta">Sin cuentas ni backend</span>
+            <span class="etiqueta">GPL-3.0</span>
+          </p>
+          <a class="enlace-proyecto" href="https://datherx.github.io/datherx/academy/">
+            Explorar la Academia
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <div class="proyecto-arte">
+          <div class="arte arte-academia" aria-hidden="true">
+            <div class="ac-anillos"></div>
+            <div class="ac-sello">
+              <strong>23</strong>
+              <span>fichas<br>8 materias</span>
+            </div>
+            <span class="ac-chip ac-chip-fisica">Física <b>3</b></span>
+            <span class="ac-chip ac-chip-informatica">Informática <b>5</b></span>
+            <span class="ac-chip ac-chip-musica">Música <b>2</b></span>
+            <span class="ac-chip ac-chip-quimica">Química <b>2</b></span>
+            <span class="ac-chip ac-chip-metodologia">Metodología <b>4</b></span>
+            <span class="ac-chip ac-chip-biologia">Biología <b>2</b></span>
+            <div class="ac-ficha">
+              <div class="ac-ficha-cabeza">
+                <span>Matemáticas</span>
+                <span class="ac-estado"><i></i>Verificado</span>
+              </div>
+              <p class="ac-titulo">Razones y fracciones equivalentes</p>
+              <p class="ac-resumen">El mismo valor escrito distinto: razones, tasas unitarias y precio por unidad.</p>
+              <div class="ac-lineas"><i></i><i></i><i></i></div>
+              <div class="ac-ficha-pie"><span>Disciplina</span><span>Nivel inicial</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="proyecto" data-reveal aria-labelledby="titulo-monarca">
+        <div class="proyecto-info">
+          <p class="proyecto-meta"><span class="proyecto-num">03</span><span class="proyecto-tipo">Experiencia audiovisual</span></p>
+          <h3 class="proyecto-titulo" id="titulo-monarca">MONARCA</h3>
+          <p class="proyecto-lema">El último horizonte.</p>
+          <p class="proyecto-texto">Una experiencia interactiva original inspirada en la migración de la mariposa monarca. El Capítulo I «El despertar» ya se puede jugar: mantén pulsado para aletear, suelta para planear y sigue las corrientes térmicas hasta el santuario. Sin anuncios, sin compras y sin red.</p>
+          <p class="proyecto-etiquetas">
+            <span class="etiqueta etiqueta-viva"><i aria-hidden="true"></i>Capítulo I jugable</span>
+            <span class="etiqueta">100 % offline</span>
+            <span class="etiqueta">GPL-3.0</span>
+          </p>
+          <a class="enlace-proyecto" href="https://datherx.github.io/monarca/">
+            Jugar MONARCA
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <div class="proyecto-arte">
+          <div class="arte arte-monarca" aria-hidden="true">
+            <svg class="mo-estrellas" viewBox="0 0 520 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <g fill="#F2F0EB">
+                <circle cx="42" cy="58" r="1.2" opacity=".65"/>
+                <circle cx="96" cy="32" r=".8" opacity=".45"/>
+                <circle cx="144" cy="74" r="1" opacity=".55"/>
+                <circle cx="198" cy="40" r=".7" opacity=".4"/>
+                <circle cx="254" cy="66" r="1.1" opacity=".6"/>
+                <circle cx="316" cy="34" r=".8" opacity=".5"/>
+                <circle cx="372" cy="72" r="1.3" opacity=".7"/>
+                <circle cx="438" cy="42" r=".9" opacity=".55"/>
+                <circle cx="486" cy="86" r="1.1" opacity=".6"/>
+                <circle cx="66" cy="128" r=".8" opacity=".4"/>
+                <circle cx="122" cy="152" r=".7" opacity=".35"/>
+                <circle cx="398" cy="136" r=".9" opacity=".45"/>
+                <circle cx="462" cy="164" r=".7" opacity=".4"/>
+                <circle cx="28" cy="206" r="1" opacity=".45"/>
+                <circle cx="492" cy="224" r="1" opacity=".4"/>
+                <circle cx="76" cy="268" r=".8" opacity=".35"/>
+                <circle cx="444" cy="286" r=".9" opacity=".4"/>
+              </g>
+              <g fill="#F0D58A">
+                <circle cx="176" cy="112" r="1.6" opacity=".85"/>
+                <circle cx="340" cy="106" r="1.4" opacity=".75"/>
+                <circle cx="420" cy="196" r="1.2" opacity=".65"/>
+                <circle cx="112" cy="206" r="1.3" opacity=".6"/>
+                <circle cx="286" cy="150" r="1" opacity=".55"/>
+              </g>
+              <g stroke="#F0D58A" stroke-width=".8" opacity=".55">
+                <path d="M152 94 v10 M147 99 h10"/>
+                <path d="M354 62 v8 M350 66 h8"/>
+              </g>
+            </svg>
+            <div class="mo-horizonte"></div>
+            <div class="mo-colina mo-colina-uno"></div>
+            <div class="mo-colina mo-colina-dos"></div>
+            <svg class="mo-mariposa" viewBox="6 8 52 48" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="mo-ala-a" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F0C564"/>
+                  <stop offset=".55" stop-color="#D9922E"/>
+                  <stop offset="1" stop-color="#9C5A17"/>
+                </linearGradient>
+                <linearGradient id="mo-ala-b" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#E9B44A"/>
+                  <stop offset=".55" stop-color="#C9A227"/>
+                  <stop offset="1" stop-color="#8E5216"/>
+                </linearGradient>
+              </defs>
+              <g class="mo-alas" stroke="#0B0B0C" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M32 34 C27 25 19 15 11 12 C8 19 11 28 18 33 C22 36 27 37 32 36 Z" fill="url(#mo-ala-a)"/>
+                <path d="M32 34 C37 25 45 15 53 12 C56 19 53 28 46 33 C42 36 37 37 32 36 Z" fill="url(#mo-ala-b)"/>
+                <path d="M32 36 C26 40 20 44 17 51 C23 53 29 49 32 42 Z" fill="#E6B450"/>
+                <path d="M32 36 C38 40 44 44 47 51 C41 53 35 49 32 42 Z" fill="#D9922E"/>
+                <g fill="none" stroke="#2A1608" stroke-width="1.3" stroke-linecap="round" opacity=".8">
+                  <path d="M30 33 C26 28 21 21 15 16"/>
+                  <path d="M27 34 C22 32 16 27 13 22"/>
+                  <path d="M34 33 C38 28 43 21 49 16"/>
+                  <path d="M37 34 C42 32 48 27 51 22"/>
+                </g>
+                <g fill="#F4E9D2" stroke="none">
+                  <circle cx="16.2" cy="17.6" r="1.15"/><circle cx="19.6" cy="22.6" r="1.15"/><circle cx="20.6" cy="28.8" r="1.05"/>
+                  <circle cx="47.8" cy="17.6" r="1.15"/><circle cx="44.4" cy="22.6" r="1.15"/><circle cx="43.4" cy="28.8" r="1.05"/>
+                </g>
+              </g>
+              <g class="mo-cuerpo">
+                <path d="M32 25 L32 46" stroke="#F2F0EB" stroke-width="3.4" stroke-linecap="round"/>
+                <circle cx="32" cy="23.4" r="3" fill="#F2F0EB"/>
+                <path d="M30.8 21 C28.6 16.8 26.4 14.6 24 13.4 M33.2 21 C35.4 16.8 37.6 14.6 40 13.4" fill="none" stroke="#F2F0EB" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="24" cy="13.4" r="1.1" fill="#E6B450"/>
+                <circle cx="40" cy="13.4" r="1.1" fill="#E6B450"/>
+              </g>
+            </svg>
+            <div class="mo-firma">
+              <span>Capítulo I</span>
+              <strong>El despertar</strong>
+            </div>
+            <div class="mo-pista"><i></i>Mantén pulsado para aletear</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="seccion principios" id="principios" aria-labelledby="titulo-principios">
+  <div class="contenedor principios-rejilla">
+    <header class="principios-cabeza" data-reveal>
+      <p class="sobrelinea">02 — Principios</p>
+      <h2 id="titulo-principios">Lo que no cambia<br><span>entre proyectos.</span></h2>
+      <p class="seccion-intro">DatherX OS, Academia y MONARCA se hacen por separado, pero comparten reglas. No son un eslogan: son la razón por la que existen.</p>
+    </header>
+
+    <ol class="principios-lista">
+      <li class="principio" data-reveal style="--d:.04s">
+        <span class="principio-num" aria-hidden="true">01</span>
+        <div>
+          <h3>Libre de verdad</h3>
+          <p>Todo el código está bajo GPL-3.0-or-later: puedes leerlo, usarlo, modificarlo y compartirlo. Sin licencias por equipo ni cajas negras.</p>
+        </div>
+      </li>
+      <li class="principio" data-reveal style="--d:.08s">
+        <span class="principio-num" aria-hidden="true">02</span>
+        <div>
+          <h3>En español de México</h3>
+          <p>Interfaces, textos y decisiones pensadas para quien vive aquí. No es una traducción de último minuto: el idioma forma parte del diseño.</p>
+        </div>
+      </li>
+      <li class="principio" data-reveal style="--d:.12s">
+        <span class="principio-num" aria-hidden="true">03</span>
+        <div>
+          <h3>Sin letras chiquitas</h3>
+          <p>Nada de anuncios, compras, cuentas ni telemetría. Lo que es gratis, es gratis; nada compite por tu atención.</p>
+        </div>
+      </li>
+      <li class="principio" data-reveal style="--d:.16s">
+        <span class="principio-num" aria-hidden="true">04</span>
+        <div>
+          <h3>Hecho para durar sin red</h3>
+          <p>Academia se lee sin servidor, MONARCA vuela sin conexión y el código queda a la vista. Lo que no necesita internet, no lo pide.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="codigo" id="codigo" aria-labelledby="titulo-codigo">
+  <div class="contenedor">
+    <div class="codigo-panel" data-reveal>
+      <svg class="codigo-marca" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+        <path d="M64 64 L192 192" stroke="#C9A227" stroke-width="18"/>
+        <path d="M192 64 L142 114" stroke="#F2F0EB" stroke-width="18"/>
+        <path d="M114 142 L64 192" stroke="#F2F0EB" stroke-width="18"/>
+      </svg>
+      <div class="codigo-texto">
+        <p class="sobrelinea">03 — Código abierto</p>
+        <h2 id="titulo-codigo">Nada que esconder.<br><span>Todo en GitHub.</span></h2>
+        <p>Código, pruebas y documentación a la vista. La misma libertad con la que se usa es la que permite revisarlo y mejorarlo.</p>
+      </div>
+      <ul class="repos">
+        <li>
+          <a class="repo" href="https://github.com/datherx/datherx">
+            <svg class="repo-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7 3 12l5 5M16 7l5 5-5 5"/></svg>
+            <span class="repo-texto"><strong>datherx/datherx</strong><small>DatherX OS y DatherX Academia</small></span>
+            <svg class="repo-flecha" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="repo" href="https://github.com/datherx/monarca">
+            <svg class="repo-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7 3 12l5 5M16 7l5 5-5 5"/></svg>
+            <span class="repo-texto"><strong>datherx/monarca</strong><small>MONARCA — El último horizonte</small></span>
+            <svg class="repo-flecha" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="repo" href="https://github.com/datherx/datherx.github.io">
+            <svg class="repo-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7 3 12l5 5M16 7l5 5-5 5"/></svg>
+            <span class="repo-texto"><strong>datherx/datherx.github.io</strong><small>Este portal</small></span>
+            <svg class="repo-flecha" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="repo" href="https://github.com/datherx">
+            <svg class="repo-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7 3 12l5 5M16 7l5 5-5 5"/></svg>
+            <span class="repo-texto"><strong>github.com/datherx</strong><small>Todos los repositorios de la organización</small></span>
+            <svg class="repo-flecha" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie-rejilla">
+    <div class="pie-marca">
+      <a class="marca" href="#inicio" aria-label="DatherX, volver al inicio">
+        <svg class="marca-icono" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+          <rect x="4" y="4" width="248" height="248" rx="56" fill="#111113" stroke="#C9A227" stroke-opacity=".28" stroke-width="5"/>
+          <path d="M64 64 L192 192" stroke="#C9A227" stroke-width="26"/>
+          <path d="M192 64 L142 114" stroke="#F2F0EB" stroke-width="26"/>
+          <path d="M114 142 L64 192" stroke="#F2F0EB" stroke-width="26"/>
+        </svg>
+        <span class="marca-texto">Dather<span>X</span></span>
+      </a>
+      <p>Software libre, hecho en México.<br>Tres horizontes, un mismo origen.</p>
+    </div>
+
+    <nav class="pie-nav" aria-label="Productos y código">
+      <p class="pie-titulo">Productos</p>
+      <a href="https://datherx.github.io/datherx/">DatherX OS</a>
+      <a href="https://datherx.github.io/datherx/academy/">DatherX Academia</a>
+      <a href="https://datherx.github.io/monarca/">MONARCA</a>
+      <a href="https://github.com/datherx">GitHub</a>
+    </nav>
+
+    <div class="pie-meta">
+      <p class="pie-titulo">Transparencia</p>
+      <p>Código abierto · GPL-3.0-or-later.<br>Sin cookies ni rastreadores.<br>Tipografías Space Grotesk e Inter (SIL OFL 1.1).</p>
+      <p class="pie-anio">© 2026 DatherX</p>
+    </div>
+  </div>
+  <div class="contenedor pie-final">
+    <span>Hecho con cuidado en México.</span>
+    <a href="#inicio">Volver arriba <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+# Portal DatherX
+
+Web principal de la organización: **https://datherx.github.io/**
+
+Presenta y enlaza los tres proyectos independientes de DatherX:
+
+| Proyecto | Web | Repositorio |
+| --- | --- | --- |
+| DatherX OS | <https://datherx.github.io/datherx/> | <https://github.com/datherx/datherx> |
+| DatherX Academia | <https://datherx.github.io/datherx/academy/> | <https://github.com/datherx/datherx> |
+| MONARCA | <https://datherx.github.io/monarca/> | <https://github.com/datherx/monarca> |
+
+Este portal no reemplaza ni mueve las webs de los productos: cada una sigue
+viviendo en su propia ruta y este repositorio solo ocupa la raíz de la
+organización.
+
+## Diseño
+
+- Paleta ónix (`#0B0B0C`), oro (`#C9A227`) y hueso (`#F2F0EB`).
+- Tipografías Space Grotesk e Inter, embebidas localmente bajo SIL OFL 1.1.
+- Sin frameworks, sin dependencias externas y sin peticiones de terceros en
+  tiempo de ejecución: todo el HTML, CSS, JavaScript, fuentes e imágenes se
+  sirve desde este mismo origen.
+- Horizonte animado en `<canvas>` con partículas, mariposa SVG, cinta de
+  principios, revelado al hacer scroll y luz que sigue al puntero en las
+  tarjetas. Respeta `prefers-reduced-motion` y pausa la animación cuando la
+  pestaña o el hero salen de pantalla.
+- HTML semántico, enlace para saltar al contenido, foco visible, áreas
+  táctiles de al menos 44 px y contraste cuidado.
+- Sin cookies, sin analítica, sin `localStorage` y sin anuncios.
+
+## Estructura
+
+```text
+portal/
+├── index.html              Portada
+├── 404.html                Página de error (rutas absolutas desde la raíz)
+├── css/portal.css          Estilos y media queries
+├── js/portal.js            Cabecera, revelado, spotlight y canvas
+├── assets/
+│   ├── isotipo.svg / horizontal.svg
+│   ├── favicon-32.png / isotipo-180.png
+│   ├── og.svg / og.png     Imagen social 1200×630
+│   └── fuentes/            Space Grotesk, Inter y licencias OFL
+├── pruebas/
+│   ├── verifica.py         Revisión estática sin dependencias
+│   └── navegador/          Pruebas reales en Firefox headless (Marionette)
+├── robots.txt
+├── sitemap.xml
+├── .nojekyll               Evita el procesamiento de Jekyll en GitHub Pages
+├── LICENSE                 GPL-3.0-or-later
+└── README.md
+```
+
+`404.html` usa rutas absolutas (`/css/`, `/assets/`, `/`) porque GitHub Pages
+lo sirve para cualquier ruta inexistente; `index.html` usa rutas relativas para
+poder abrirse también desde un servidor local o `file://`.
+
+## Desarrollo local
+
+No necesita compilación ni instalación:
+
+```sh
+cd ~/Proyectos/datherx/portal
+python3 -m http.server 8080
+# abrir http://127.0.0.1:8080/
+```
+
+Para regenerar la imagen social (requiere `rsvg-convert` de `librsvg` y las
+fuentes Space Grotesk/Inter instaladas en el sistema):
+
+```sh
+rsvg-convert -w 1200 -h 630 assets/og.svg -o assets/og.png
+```
+
+## Verificación
+
+```sh
+python3 pruebas/verifica.py                 # revisión estática
+node --check js/portal.js
+tidy -qe index.html 404.html                # 0 errores (avisos de SVG/empty)
+python3 pruebas/navegador/ejecutar.py       # Firefox headless real
+python3 pruebas/navegador/ejecutar.py --capturas /tmp/opencode/portal-capturas
+```
+
+Las pruebas de navegador usan un cliente Marionette propio (solo biblioteca
+estándar de Python + Firefox) y cubren carga, ausencia de errores de consola,
+canvas con píxeles pintados, enlaces de los tres proyectos, revelado al
+scroll, cabecera/progreso, navegación activa, foco, áreas táctiles, móvil y
+`prefers-reduced-motion`.
+
+## Publicación
+
+GitHub Pages sirve la rama `main` desde la raíz (`/`) del repositorio
+`datherx/datherx.github.io`. El flujo es directo:
+
+1. Editar los archivos.
+2. Pasar `pruebas/verifica.py` y `pruebas/navegador/ejecutar.py`.
+3. `git add`, `git commit` y `git push origin main`.
+4. GitHub Pages reconstruye el sitio automáticamente; comprobar con
+   `gh api repos/datherx/datherx.github.io/pages` y `curl -I https://datherx.github.io/`.
+
+Las webs de los productos no se tocan desde aquí.
+
+## Licencia
+
+Código bajo **GPL-3.0-or-later** (`LICENSE`). Las fuentes Space Grotesk e Inter
+están bajo **SIL Open Font License 1.1**; sus licencias están en
+`assets/fuentes/OFL-SpaceGrotesk.txt` y `assets/fuentes/OFL-Inter.txt`.
