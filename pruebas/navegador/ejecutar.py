@@ -270,7 +270,7 @@ def prueba_proyectos(ctx: Ctx):
         ctx.igual(card["titulo"], titulo, "título de tarjeta")
         ctx.igual(card["href"], href, f"CTA de {titulo}")
         ctx.check(cta in card["cta"], f"texto de CTA inesperado en {titulo}: {card['cta']}")
-    ctx.check("Tres proyectos" in datos["h1"] and "Un mismo horizonte" in datos["h1"], "h1 inesperado")
+    ctx.igual(datos["h1"], "Tres proyectos. Un mismo horizonte.", "h1 inesperado")
     ctx.check(len(datos["h2"]) == 3, f"h2 inesperados: {datos['h2']}")
 
     hosts = {e["host"] for e in datos["enlaces"]}
@@ -754,7 +754,7 @@ def prueba_404(ctx: Ctx):
         ctx.igual(datos["lang"], "es-MX", "lang de 404")
         ctx.check("noindex" in datos["robots"], "404 debe ser noindex")
         ctx.igual(datos["bg"], "rgb(11, 11, 12)", "fondo ónix en 404")
-        ctx.check("no existe" in datos["h1"], f"h1 de 404 inesperado: {datos['h1']}")
+        ctx.igual(datos["h1"], "Este horizonte no existe.", "h1 de 404 inesperado")
         ctx.check("Space Grotesk" in datos["fuente"], f"tipografía de 404 no aplicada: {datos['fuente']}")
         ctx.check(datos["codigoSize"] >= 70, f"404 decorativo pequeño: {datos['codigoSize']}px")
         ctx.check(datos["color"] != "rgb(0, 0, 0)", "color del 404 decorativo")

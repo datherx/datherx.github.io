@@ -247,7 +247,7 @@ def verificar_index() -> None:
             "index: anclas principales presentes")
     h1 = doc.textos_por_tag.get("h1", [])
     revisar(len(h1) == 1, f"index: un solo h1 ({len(h1)})")
-    revisar(bool(h1) and "Tres proyectos" in h1[0] and "Un mismo horizonte" in h1[0], "index: texto del h1")
+    revisar(h1 == ["Tres proyectos. Un mismo horizonte."], "index: texto del h1 con separación accesible")
     h2 = doc.textos_por_tag.get("h2", [])
     revisar(len(h2) >= 3, f"index: al menos 3 h2 ({len(h2)})")
     main = atributos(doc, "main")
@@ -363,7 +363,7 @@ def verificar_404() -> None:
     revisar(meta(doc, "name", "robots") is not None and "noindex" in (meta(doc, "name", "robots") or ""),
             "404: meta robots noindex")
     h1 = doc.textos_por_tag.get("h1", [])
-    revisar(len(h1) == 1 and "no existe" in h1[0], "404: h1 con mensaje claro")
+    revisar(h1 == ["Este horizonte no existe."], "404: h1 con mensaje claro y separación accesible")
     revisar(len(atributos(doc, "main")) == 1, "404: landmark main")
     ids = doc.ids
     revisar(len(ids) == len(set(ids)), "404: sin id duplicados")
