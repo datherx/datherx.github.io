@@ -7,10 +7,14 @@
   var cabecera = document.getElementById('cabecera');
   var progreso = document.getElementById('progreso');
   var hero = document.getElementById('inicio');
-  var enlacesNav = Array.prototype.slice.call(document.querySelectorAll('.navegacion a'));
+  var menuBoton = document.getElementById('menu-boton');
+  var menu = document.getElementById('menu-movil');
+  var enlacesNav = Array.prototype.slice.call(document.querySelectorAll('.navegacion a[href^="#"]'));
   var secciones = enlacesNav.map(function (enlace) {
     return document.querySelector(enlace.getAttribute('href'));
   });
+  var menuAbierto = false;
+  var consultaMovil = window.matchMedia('(max-width: 760px)');
 
   function actualizarCabecera() {
     var desplazamiento = window.scrollY || window.pageYOffset || 0;
@@ -60,6 +64,41 @@
   window.addEventListener('scroll', alDesplazar, { passive: true });
   window.addEventListener('resize', alDesplazar, { passive: true });
   actualizarCabecera();
+
+  /* Menú móvil accesible: botón, panel, Escape, clic fuera y retorno de foco. */
+  function establecerMenu(abierto, devolverFoco) {
+    if (!menu || !menuBoton) return;
+    menuAbierto = !!abierto;
+    menu.classList.toggle('abierta', menuAbierto);
+    menuBoton.setAttribute('aria-expanded', menuAbierto ? 'true' : 'false');
+    menuBoton.setAttribute('aria-label', menuAbierto ? 'Cerrar menú' : 'Abrir menú');
+    if (!menuAbierto && devolverFoco) menuBoton.focus();
+  }
+
+  if (menuBoton && menu) {
+    menuBoton.addEventListener('click', function () {
+      establecerMenu(!menuAbierto, false);
+    });
+    Array.prototype.forEach.call(menu.querySelectorAll('a'), function (enlace) {
+      enlace.addEventListener('click', function () {
+        if (menuAbierto) establecerMenu(false, false);
+      });
+    });
+    document.addEventListener('keydown', function (evento) {
+      if ((evento.key === 'Escape' || evento.key === 'Esc') && menuAbierto) {
+        establecerMenu(false, true);
+      }
+    });
+    document.addEventListener('pointerdown', function (evento) {
+      if (!menuAbierto) return;
+      var objetivo = evento.target;
+      if (menu.contains(objetivo) || menuBoton.contains(objetivo)) return;
+      establecerMenu(false, false);
+    });
+    window.addEventListener('resize', function () {
+      if (menuAbierto && !consultaMovil.matches) establecerMenu(false, false);
+    }, { passive: true });
+  }
 
   /* Revelado suave al entrar en pantalla. */
   var revelables = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));

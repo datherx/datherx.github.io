@@ -153,6 +153,7 @@ def prueba_carga(ctx: Ctx):
         fuentes: document.fonts.status,
         sg: document.fonts.check('16px "Space Grotesk"'),
         inter: document.fonts.check('16px "Inter"'),
+        preloads: Array.prototype.map.call(document.querySelectorAll('link[rel=preload]'), function (l) { return l.getAttribute('href'); }),
         cargadas: Array.prototype.map.call(document.fonts, function (f) { return f.family + ' ' + f.weight + ' ' + f.status; }),
         dpr: window.devicePixelRatio,
         inner: [innerWidth, innerHeight]
@@ -171,6 +172,9 @@ def prueba_carga(ctx: Ctx):
     ctx.check(datos["fuentes"] == "loaded" and datos["sg"] and datos["inter"], "fuentes no cargadas")
     errores = [f for f in datos["cargadas"] if f.endswith("error")]
     ctx.check(not errores, f"fuentes con error: {errores}")
+    ctx.igual(sorted(datos["preloads"]),
+              ["assets/fuentes/Inter-Regular.ttf", "assets/fuentes/SpaceGrotesk-Medium.ttf"],
+              "precarga de fuentes principales")
     ctx.check(datos["inner"][0] >= 1200, f"ventana de escritorio inesperada: {datos['inner']}")
 
 
@@ -242,8 +246,10 @@ def prueba_proyectos(ctx: Ctx):
       var cards = Array.prototype.map.call(document.querySelectorAll('article.proyecto'), function (a) {
         var cta = a.querySelector('a.enlace-proyecto');
         var h3 = a.querySelector('h3');
+        var tipo = a.querySelector('.proyecto-tipo');
         return {
           titulo: h3 ? h3.textContent.replace(/\\s+/g, ' ').trim() : '',
+          dimension: tipo ? tipo.textContent.replace(/\\s+/g, ' ').trim() : '',
           href: cta ? cta.getAttribute('href') : '',
           cta: cta ? cta.textContent.replace(/\\s+/g, ' ').trim() : '',
           etiquetas: Array.prototype.map.call(a.querySelectorAll('.etiqueta'), function (e) { return e.textContent.trim(); }),
@@ -257,6 +263,8 @@ def prueba_proyectos(ctx: Ctx):
         cards: cards,
         h1: document.querySelector('h1').textContent.replace(/\\s+/g, ' ').trim(),
         h2: Array.prototype.map.call(document.querySelectorAll('h2'), function (h) { return h.textContent.replace(/\\s+/g, ' ').trim(); }),
+        navTexto: Array.prototype.map.call(document.querySelectorAll('.navegacion a[href^="#"]'), function (a) { return a.textContent.replace(/\\s+/g, ' ').trim(); }),
+        textoPagina: document.body.innerText.toLowerCase(),
         enlaces: enlaces
       };
     """)
@@ -270,8 +278,15 @@ def prueba_proyectos(ctx: Ctx):
         ctx.igual(card["titulo"], titulo, "título de tarjeta")
         ctx.igual(card["href"], href, f"CTA de {titulo}")
         ctx.check(cta in card["cta"], f"texto de CTA inesperado en {titulo}: {card['cta']}")
+    ctx.igual([c["dimension"] for c in datos["cards"]],
+              ["Dimensión tecnológica", "Dimensión de conocimiento", "Dimensión artística"],
+              "dimensión de cada proyecto")
     ctx.igual(datos["h1"], "Tres proyectos. Un mismo horizonte.", "h1 inesperado")
     ctx.check(len(datos["h2"]) == 3, f"h2 inesperados: {datos['h2']}")
+    ctx.check(any("Tecnología para construir." in h and "Conocimiento para comprender." in h and "Arte para trascender." in h
+                  for h in datos["h2"]), "lema institucional ausente en Filosofía")
+    ctx.igual(datos["navTexto"], ["Proyectos", "Filosofía", "Código"], "enlaces de navegación")
+    ctx.check("productos" not in datos["textoPagina"], "la portada llama «productos» a los proyectos")
 
     hosts = {e["host"] for e in datos["enlaces"]}
     ctx.igual(hosts, {"datherx.github.io", "github.com"}, "hosts enlazados")
@@ -411,7 +426,7 @@ def prueba_revelado_navegacion(ctx: Ctx):
 
     r1 = estado_seccion("#proyectos", "Proyectos")
     ctx.check(0.02 < r1["progreso"] < 0.98, f"progreso raro en Proyectos: {r1['progreso']}")
-    estado_seccion("#principios", "Principios")
+    estado_seccion("#principios", "Filosofía")
     estado_seccion("#codigo", "Código")
     ctx.js("window.scrollTo(0, document.documentElement.scrollHeight); return true;")
     ctx.sleep(0.25)
@@ -505,9 +520,13 @@ def prueba_movil(ctx: Ctx):
     datos = ctx.js("""
       var f = document.getElementById('marco'), w = f.contentWindow, d = f.contentDocument;
       var doc = d.documentElement, body = d.body;
-      var nav = d.querySelector('.navegacion');
+      var nav = d.getElementById('menu-movil');
+      var menuBtn = d.getElementById('menu-boton');
       var github = d.querySelector('.cabecera .boton-github');
       var rgh = github.getBoundingClientRect();
+      var rmb = menuBtn.getBoundingClientRect();
+      var navCS = w.getComputedStyle(nav);
+      var menuCS = w.getComputedStyle(menuBtn);
       var cards = Array.prototype.map.call(d.querySelectorAll('article.proyecto'), function (p) {
         var r = p.getBoundingClientRect();
         var art = p.querySelector('.arte').getBoundingClientRect();
@@ -523,7 +542,11 @@ def prueba_movil(ctx: Ctx):
       return {
         inner: [w.innerWidth, w.innerHeight],
         scrollW: doc.scrollWidth, bodyW: body.scrollWidth, clientW: doc.clientWidth,
-        navDisplay: w.getComputedStyle(nav).display,
+        navDisplay: navCS.display, navVisibility: navCS.visibility, navAbierta: nav.classList.contains('abierta'),
+        menuDisplay: menuCS.display, menuW: Math.round(rmb.width), menuH: Math.round(rmb.height),
+        menuAria: menuBtn.getAttribute('aria-expanded'),
+        menuControls: menuBtn.getAttribute('aria-controls'),
+        menuLabel: menuBtn.getAttribute('aria-label'),
         githubVisible: w.getComputedStyle(github).display !== 'none' && rgh.width >= 44 && rgh.height >= 44,
         cards: cards
       };
@@ -531,13 +554,139 @@ def prueba_movil(ctx: Ctx):
     ctx.check(datos["inner"][0] == 390, f"ancho del iframe inesperado: {datos['inner']}")
     ctx.check(datos["scrollW"] <= 390 and datos["bodyW"] <= 390 and datos["clientW"] == 390,
               f"desborde horizontal a 390 px: scroll {datos['scrollW']} body {datos['bodyW']} cliente {datos['clientW']}")
-    ctx.igual(datos["navDisplay"], "none", "navegación de escritorio oculta en móvil")
-    ctx.check(datos["githubVisible"], "botón GitHub oculto o pequeño en móvil")
+    ctx.igual(datos["navDisplay"], "flex", "navegación móvil es panel desplegable")
+    ctx.igual(datos["navVisibility"], "hidden", "panel móvil cerrado al inicio")
+    ctx.check(not datos["navAbierta"], "panel móvil no debe iniciar abierto")
+    ctx.check(datos["menuDisplay"] in ("inline-flex", "flex") and datos["menuW"] >= 44 and datos["menuH"] >= 44,
+              f"botón de menú móvil oculto o pequeño: {datos['menuDisplay']} {datos['menuW']}×{datos['menuH']}")
+    ctx.igual(datos["menuAria"], "false", "aria-expanded inicial del menú")
+    ctx.igual(datos["menuControls"], "menu-movil", "aria-controls del botón de menú")
+    ctx.check("Abrir" in datos["menuLabel"], f"etiqueta inicial del botón de menú: {datos['menuLabel']}")
+    ctx.check(not datos["githubVisible"], "GitHub del encabezado debe estar dentro del menú en móvil")
     for i, c in enumerate(datos["cards"], 1):
         ctx.check(c["left"] >= 10 and c["right"] <= 390 - 10, f"tarjeta {i} fuera del viewport: {c}")
         ctx.check(c["grid"] == 1, f"tarjeta {i} no es de una columna")
         ctx.check(c["arteDentro"] and c["infoDentro"], f"contenido fuera de tarjeta {i}: {c}")
         ctx.check(c["ctaAlto"] >= 44, f"CTA pequeño en tarjeta {i}: {c['ctaAlto']}")
+
+    # Menú móvil accesible: abrir, enlaces, Escape, clic fuera y cierre al elegir sección.
+    ctx.js("""
+      var d = document.getElementById('marco').contentDocument;
+      var boton = d.getElementById('menu-boton');
+      boton.focus();
+      boton.click();
+      return true;
+    """)
+    ctx.sleep(0.35)
+    menu = ctx.js("""
+      var f = document.getElementById('marco'), w = f.contentWindow, d = f.contentDocument;
+      var boton = d.getElementById('menu-boton');
+      var nav = d.getElementById('menu-movil');
+      var r = nav.getBoundingClientRect();
+      var enlaces = Array.prototype.map.call(nav.querySelectorAll('a'), function (a) {
+        var ra = a.getBoundingClientRect();
+        var cs = w.getComputedStyle(a);
+        return {
+          texto: a.textContent.replace(/\\s+/g, ' ').trim(),
+          href: a.getAttribute('href'),
+          w: Math.round(ra.width), h: Math.round(ra.height),
+          visible: cs.display !== 'none' && cs.visibility !== 'hidden' && ra.width > 0 && ra.height > 0,
+          dentro: ra.left >= r.left - 1 && ra.right <= r.right + 1 && ra.top >= r.top - 1 && ra.bottom <= r.bottom + 1
+        };
+      });
+      return {
+        aria: boton.getAttribute('aria-expanded'),
+        label: boton.getAttribute('aria-label'),
+        abierta: nav.classList.contains('abierta'),
+        visibility: w.getComputedStyle(nav).visibility,
+        opacity: parseFloat(w.getComputedStyle(nav).opacity),
+        rect: { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom) },
+        enlaces: enlaces,
+        scrollW: d.documentElement.scrollWidth,
+        inner: [w.innerWidth, w.innerHeight]
+      };
+    """)
+    ctx.igual(menu["aria"], "true", "aria-expanded al abrir menú")
+    ctx.check("Cerrar" in menu["label"], f"etiqueta al abrir menú: {menu['label']}")
+    ctx.check(menu["abierta"] and menu["visibility"] == "visible" and menu["opacity"] > 0.9,
+              f"panel móvil no visible al abrir: {menu}")
+    ctx.check(menu["rect"]["left"] >= 10 and menu["rect"]["right"] <= menu["inner"][0] - 10
+              and menu["rect"]["top"] >= 60 and menu["rect"]["bottom"] <= menu["inner"][1],
+              f"panel móvil fuera del viewport: {menu['rect']}")
+    ctx.igual([e["texto"] for e in menu["enlaces"]], ["Proyectos", "Filosofía", "Código", "GitHub"],
+              "enlaces del menú móvil")
+    ctx.igual([e["href"] for e in menu["enlaces"]],
+              ["#proyectos", "#principios", "#codigo", "https://github.com/datherx"],
+              "destinos del menú móvil")
+    for enlace in menu["enlaces"]:
+        ctx.check(enlace["visible"] and enlace["h"] >= 44 and enlace["dentro"],
+                  f"enlace de menú móvil mal dimensionado o fuera del panel: {enlace}")
+    ctx.check(menu["scrollW"] <= menu["inner"][0], f"desborde con menú abierto: {menu['scrollW']}")
+
+    cerrado = ctx.js("""
+      var d = document.getElementById('marco').contentDocument;
+      d.getElementById('menu-boton').click();
+      var boton = d.getElementById('menu-boton');
+      var nav = d.getElementById('menu-movil');
+      return {
+        aria: boton.getAttribute('aria-expanded'),
+        label: boton.getAttribute('aria-label'),
+        abierta: nav.classList.contains('abierta')
+      };
+    """)
+    ctx.igual(cerrado, {"aria": "false", "label": "Abrir menú", "abierta": False},
+              "el botón debe cerrar el menú y restaurar su etiqueta")
+
+    escape = ctx.js("""
+      var f = document.getElementById('marco'), w = f.contentWindow, d = f.contentDocument;
+      var boton = d.getElementById('menu-boton');
+      boton.focus();
+      boton.click();
+      var abierto = d.getElementById('menu-movil').classList.contains('abierta');
+      d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      return {
+        abierto: abierto,
+        cerrado: !d.getElementById('menu-movil').classList.contains('abierta'),
+        aria: boton.getAttribute('aria-expanded'),
+        foco: d.activeElement === boton
+      };
+    """)
+    ctx.igual(escape, {"abierto": True, "cerrado": True, "aria": "false", "foco": True},
+              "Escape debe cerrar el menú y devolver el foco al botón")
+
+    enlace_cierra = ctx.js("""
+      var f = document.getElementById('marco'), w = f.contentWindow, d = f.contentDocument;
+      var boton = d.getElementById('menu-boton');
+      boton.click();
+      var abierto = d.getElementById('menu-movil').classList.contains('abierta');
+      d.querySelector('#menu-movil a[href="#proyectos"]').click();
+      return {
+        abierto: abierto,
+        cerrado: !d.getElementById('menu-movil').classList.contains('abierta'),
+        aria: boton.getAttribute('aria-expanded')
+      };
+    """)
+    ctx.igual(enlace_cierra, {"abierto": True, "cerrado": True, "aria": "false"},
+              "elegir una sección debe cerrar el menú")
+    ctx.sleep(0.2)
+
+    fuera_cierra = ctx.js("""
+      var f = document.getElementById('marco'), w = f.contentWindow, d = f.contentDocument;
+      var boton = d.getElementById('menu-boton');
+      w.scrollTo(0, 0);
+      boton.click();
+      var abierto = d.getElementById('menu-movil').classList.contains('abierta');
+      var Ev = w.PointerEvent || w.MouseEvent;
+      d.querySelector('main').dispatchEvent(new Ev('pointerdown', { bubbles: true }));
+      return {
+        abierto: abierto,
+        cerrado: !d.getElementById('menu-movil').classList.contains('abierta'),
+        aria: boton.getAttribute('aria-expanded')
+      };
+    """)
+    ctx.igual(fuera_cierra, {"abierto": True, "cerrado": True, "aria": "false"},
+              "un clic fuera debe cerrar el menú")
+    ctx.sleep(0.15)
 
     total = ctx.js("return document.getElementById('marco').contentDocument.querySelectorAll('[data-reveal]').length")
     ctx.check(total >= 10, f"pocos revelables en móvil: {total}")
@@ -602,15 +751,44 @@ def prueba_movil(ctx: Ctx):
         if (c.display === 'none' || c.visibility === 'hidden' || r.width === 0 || r.height === 0) return;
         if (r.height < 44 || r.width < 44) malas++;
       });
+      var boton = d.getElementById('menu-boton');
+      var rb = boton.getBoundingClientRect();
       return { inner: w.innerWidth, overflow: overflow,
                h1Dentro: h1.left >= 0 && h1.right <= w.innerWidth + 1,
-               artesDentro: arts.every(function (x) { return x; }), malas: malas };
+               artesDentro: arts.every(function (x) { return x; }), malas: malas,
+               menuDisplay: w.getComputedStyle(boton).display,
+               menuW: Math.round(rb.width), menuH: Math.round(rb.height),
+               menuDentro: rb.right <= w.innerWidth + 1 && rb.left >= 0 };
     """)
     ctx.igual(mini["inner"], 320, "ancho mínimo del iframe")
     ctx.check(mini["overflow"] <= 0, f"desborde a 320 px: {mini['overflow']}")
     ctx.check(mini["h1Dentro"], "h1 desbordado a 320 px")
     ctx.check(mini["artesDentro"], "arte desbordado a 320 px")
     ctx.igual(mini["malas"], 0, "áreas táctiles < 44 px a 320")
+    ctx.check(mini["menuDisplay"] in ("inline-flex", "flex") and mini["menuW"] >= 44 and mini["menuH"] >= 44
+              and mini["menuDentro"], f"botón de menú a 320 px: {mini}")
+
+    menu320 = ctx.js("""
+      var f = document.getElementById('marco'), w = f.contentWindow, d = f.contentDocument;
+      d.getElementById('menu-boton').click();
+      var nav = d.getElementById('menu-movil');
+      var r = nav.getBoundingClientRect();
+      var alturas = Array.prototype.map.call(nav.querySelectorAll('a'), function (a) {
+        return Math.round(a.getBoundingClientRect().height);
+      });
+      var res = {
+        abierta: nav.classList.contains('abierta'),
+        dentro: r.left >= 0 && r.right <= w.innerWidth + 1 && r.top >= 0 && r.bottom <= w.innerHeight + 1,
+        overflow: d.documentElement.scrollWidth - w.innerWidth,
+        alturas: alturas
+      };
+      d.getElementById('menu-boton').click();
+      return res;
+    """)
+    ctx.check(menu320["abierta"] and menu320["dentro"] and menu320["overflow"] <= 0,
+              f"menú móvil desbordado o fuera de 320 px: {menu320}")
+    ctx.check(all(h >= 44 for h in menu320["alturas"]) and len(menu320["alturas"]) == 4,
+              f"enlaces del menú a 320 px: {menu320['alturas']}")
 
 
 @prueba("prefers-reduced-motion: sin animaciones y canvas estático")
@@ -818,6 +996,11 @@ def tomar_capturas(ctx: Ctx) -> None:
     ctx.js("window.scrollTo(0, 0); return true;")
     ctx.sleep(0.6)
     ctx.foto("movil-hero")
+    ctx.js("document.getElementById('menu-boton').click(); return true;")
+    ctx.sleep(0.4)
+    ctx.foto("movil-menu")
+    ctx.js("document.getElementById('menu-boton').click(); return true;")
+    ctx.sleep(0.25)
     ctx.ir("#proyectos", "start")
     ctx.sleep(0.4)
     ctx.foto("movil-proyectos")

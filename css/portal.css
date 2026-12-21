@@ -287,6 +287,55 @@ textarea {
   margin-left: 8px;
 }
 
+.menu-boton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(242, 240, 235, .17);
+  border-radius: 12px;
+  background: rgba(242, 240, 235, .025);
+  color: var(--hueso);
+  cursor: pointer;
+  transition: background var(--transicion), border-color var(--transicion);
+}
+.menu-boton:hover {
+  border-color: rgba(201, 162, 39, .45);
+  background: rgba(201, 162, 39, .07);
+}
+.menu-boton-lineas {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 12px;
+}
+.menu-boton-lineas i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .25s ease, opacity .2s ease;
+}
+.menu-boton-lineas i:nth-child(1) { top: 0; }
+.menu-boton-lineas i:nth-child(2) { top: 5.25px; }
+.menu-boton-lineas i:nth-child(3) { bottom: 0; }
+.menu-boton[aria-expanded="true"] .menu-boton-lineas i:nth-child(1) {
+  transform: translateY(5.25px) rotate(45deg);
+}
+.menu-boton[aria-expanded="true"] .menu-boton-lineas i:nth-child(2) {
+  opacity: 0;
+}
+.menu-boton[aria-expanded="true"] .menu-boton-lineas i:nth-child(3) {
+  transform: translateY(-5.25px) rotate(-45deg);
+}
+.navegacion .navegacion-github {
+  display: none;
+}
+
 /* Botones ----------------------------------------------------------------- */
 .boton {
   display: inline-flex;
@@ -468,7 +517,18 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 13px;
-  margin-bottom: 38px;
+  margin-bottom: 24px;
+}
+.hero-dimensiones {
+  max-width: 680px;
+  margin: 0 0 22px;
+  color: var(--oro-palido);
+  font-family: var(--fuente-titulo);
+  font-size: clamp(.82rem, 1.05vw, .96rem);
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: 1.55;
+  text-wrap: balance;
 }
 .hero-sellos {
   display: flex;
@@ -1271,13 +1331,26 @@ textarea {
   box-shadow: 0 0 0 3px rgba(230, 180, 80, .18);
 }
 
-/* Principios -------------------------------------------------------------- */
+/* Filosofía --------------------------------------------------------------- */
 .principios {
   border-top: 1px solid var(--linea);
   border-bottom: 1px solid var(--linea);
   background:
     radial-gradient(800px 600px at 0% 100%, rgba(201, 162, 39, .04), transparent 62%),
     linear-gradient(180deg, #0B0B0C, #0D0D0F 55%, #0B0B0C);
+}
+.filosofia-cabeza {
+  max-width: 1000px;
+  margin-bottom: clamp(44px, 5.5vw, 76px);
+}
+.filosofia-lema {
+  max-width: 1000px;
+  margin-bottom: 26px;
+  font-size: clamp(2rem, 4.3vw, 3.85rem);
+  line-height: 1.06;
+}
+.filosofia-intro {
+  max-width: 720px;
 }
 .principios-rejilla {
   display: grid;
@@ -1289,8 +1362,17 @@ textarea {
   position: sticky;
   top: 120px;
 }
-.principios-cabeza h2 {
-  margin-bottom: 24px;
+.filosofia-eco {
+  margin: 0 0 22px;
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.12;
+}
+.filosofia-eco span {
+  color: var(--oro);
 }
 .principios-lista {
   margin: 0;
@@ -1644,17 +1726,83 @@ textarea {
   .marca-texto {
     font-size: 1.18rem;
   }
-  .navegacion {
+  .cabecera .menu-boton {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .cabecera .boton-github {
     display: none;
+  }
+  .cabecera-error .boton-github {
+    display: inline-flex;
+  }
+  .navegacion {
+    position: absolute;
+    top: 68px;
+    left: var(--margen);
+    right: var(--margen);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid rgba(242, 240, 235, .12);
+    border-radius: 18px;
+    background: #111113;
+    box-shadow: 0 22px 50px -18px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .04);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+  }
+  .navegacion.abierta {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+  .navegacion a {
+    min-height: 50px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+  .navegacion a::after {
+    display: none;
+  }
+  .navegacion a:hover,
+  .navegacion a.activo {
+    background: rgba(201, 162, 39, .08);
+  }
+  .navegacion .navegacion-github {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    border-top: 1px solid rgba(242, 240, 235, .08);
+    border-radius: 0 0 12px 12px;
+    color: var(--oro-palido);
+  }
+  .navegacion .navegacion-github .icono {
+    width: 16px;
+    height: 16px;
   }
   .cinta {
     display: none;
   }
-  .cabecera .boton-github {
-    margin-left: auto;
-  }
   .hero {
     padding: 106px 0 92px;
+  }
+  .hero .sobrelinea {
+    align-items: flex-start;
+    font-size: .63rem;
+    letter-spacing: .13em;
+  }
+  .hero .sobrelinea::before {
+    margin-top: .65em;
   }
   .hero-mariposa {
     display: none;
@@ -1684,6 +1832,10 @@ textarea {
     gap: 9px 18px;
     font-size: .76rem;
   }
+  .hero-dimensiones {
+    margin-bottom: 18px;
+    font-size: .8rem;
+  }
   .seccion {
     padding: 78px 0;
   }
@@ -1692,6 +1844,16 @@ textarea {
   }
   .seccion-intro {
     font-size: .98rem;
+  }
+  .filosofia-cabeza {
+    margin-bottom: 40px;
+  }
+  .filosofia-lema {
+    font-size: clamp(1.85rem, 6.4vw, 2.4rem);
+    margin-bottom: 20px;
+  }
+  .filosofia-eco {
+    font-size: 1.5rem;
   }
   .proyecto-titulo {
     font-size: clamp(2.3rem, 10vw, 3.2rem);

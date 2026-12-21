@@ -10,14 +10,31 @@ Presenta y enlaza los tres proyectos independientes de DatherX:
 | DatherX Academia | <https://datherx.github.io/datherx/academy/> | <https://github.com/datherx/datherx> |
 | MONARCA | <https://datherx.github.io/monarca/> | <https://github.com/datherx/monarca> |
 
-Este portal no reemplaza ni mueve las webs de los productos: cada una sigue
+Este portal no reemplaza ni mueve las webs de los proyectos: cada una sigue
 viviendo en su propia ruta y este repositorio solo ocupa la raíz de la
 organización.
+
+## Identidad y contenido
+
+- DatherX se presenta como **ecosistema independiente** de tecnología,
+  conocimiento y arte, hecho en México y en español de México.
+- Tres proyectos y tres dimensiones: **DatherX OS** (tecnológica, 0.4.0
+  «Obsidiana» publicada y 0.5 «Ámbar» en desarrollo sobre LFS), **DatherX
+  Academia** (conocimiento; 23 fichas de 8 materias) y **MONARCA** (artística;
+  Capítulo I «El despertar» jugable).
+- Lema institucional: «Tecnología para construir. Conocimiento para comprender.
+  Arte para trascender.» La sección «Filosofía» (`#principios`) desarrolla el
+  lema y siete principios: Libertad, Privacidad, Autonomía, Excelencia,
+  Conocimiento, Creatividad y Honestidad.
+- La sección «Código y transparencia» (`#codigo`) declara el código propio
+  GPL-3.0-or-later, las tipografías SIL OFL 1.1 y los recursos de terceros con
+  sus licencias documentadas en cada proyecto.
 
 ## Diseño
 
 - Paleta ónix (`#0B0B0C`), oro (`#C9A227`) y hueso (`#F2F0EB`).
-- Tipografías Space Grotesk e Inter, embebidas localmente bajo SIL OFL 1.1.
+- Tipografías Space Grotesk e Inter, embebidas localmente bajo SIL OFL 1.1 y
+  precargadas las dos variantes principales.
 - Sin frameworks, sin dependencias externas y sin peticiones de terceros en
   tiempo de ejecución: todo el HTML, CSS, JavaScript, fuentes e imágenes se
   sirve desde este mismo origen.
@@ -27,6 +44,10 @@ organización.
   pestaña o el hero salen de pantalla.
 - HTML semántico, enlace para saltar al contenido, foco visible, áreas
   táctiles de al menos 44 px y contraste cuidado.
+- Menú móvil accesible a partir de 760 px: botón de 44×44 px con
+  `aria-expanded` y `aria-controls`, panel con Proyectos, Filosofía, Código y
+  GitHub, cierre con Escape (devolviendo el foco al botón), con clic fuera y al
+  elegir una sección.
 - Sin cookies, sin analítica, sin `localStorage` y sin anuncios.
 
 ## Estructura
@@ -36,7 +57,7 @@ portal/
 ├── index.html              Portada
 ├── 404.html                Página de error (rutas absolutas desde la raíz)
 ├── css/portal.css          Estilos y media queries
-├── js/portal.js            Cabecera, revelado, spotlight y canvas
+├── js/portal.js            Cabecera, menú móvil, revelado, spotlight y canvas
 ├── assets/
 │   ├── isotipo.svg / horizontal.svg
 │   ├── favicon-32.png / isotipo-180.png
@@ -86,8 +107,9 @@ python3 pruebas/navegador/ejecutar.py --capturas /tmp/opencode/portal-capturas
 Las pruebas de navegador usan un cliente Marionette propio (solo biblioteca
 estándar de Python + Firefox) y cubren carga, ausencia de errores de consola,
 canvas con píxeles pintados, enlaces de los tres proyectos, revelado al
-scroll, cabecera/progreso, navegación activa, foco, áreas táctiles, móvil y
-`prefers-reduced-motion`.
+scroll, cabecera/progreso, navegación activa, foco, áreas táctiles, móvil,
+menú móvil accesible (apertura, cierre con botón, Escape, clic fuera y al
+elegir enlace, sin desbordes a 390 y 320 px) y `prefers-reduced-motion`.
 
 ## Publicación
 
@@ -100,7 +122,7 @@ GitHub Pages sirve la rama `main` desde la raíz (`/`) del repositorio
 4. GitHub Pages reconstruye el sitio automáticamente; comprobar con
    `gh api repos/datherx/datherx.github.io/pages` y `curl -I https://datherx.github.io/`.
 
-Las webs de los productos no se tocan desde aquí.
+Las webs de los proyectos no se tocan desde aquí.
 
 ## Licencia
 

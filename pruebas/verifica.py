@@ -204,6 +204,10 @@ def verificar_svg_fuentes() -> None:
     revisar("GNU GENERAL PUBLIC LICENSE" in licencia and "Version 3" in licencia,
             "LICENSE: GPL-3.0")
 
+    og_svg = (RAIZ / "assets/og.svg").read_text(encoding="utf-8")
+    revisar("ECOSISTEMA INDEPENDIENTE" in og_svg and "TRES PRODUCTOS" not in og_svg,
+            "og.svg: mensaje de ecosistema (sin «productos»)")
+
 
 def verificar_index() -> None:
     ruta = RAIZ / "index.html"
@@ -226,6 +230,10 @@ def verificar_index() -> None:
     revisar(meta_prop(doc, "og:locale") == "es_MX", "index: og:locale es_MX")
     revisar('hreflang="es-MX"' in crudo and 'hreflang="x-default"' in crudo, "index: hreflang es-MX y x-default")
     revisar('name="theme-color" content="#0B0B0C"' in crudo, "index: theme-color ónix")
+    revisar(re.search(r'css/portal\.css\?v=4', crudo) is not None, "index: CSS versionado (?v=4)")
+    preloads = [d.get("href", "") for t, d in doc.etiquetas if t == "link" and "preload" in d.get("rel", "").split()]
+    revisar("assets/fuentes/SpaceGrotesk-Medium.ttf" in preloads and "assets/fuentes/Inter-Regular.ttf" in preloads,
+            "index: precarga de las dos fuentes principales")
 
     # JSON-LD
     bloques = re.findall(r'<script type="application/ld\+json">(.*?)</script>', crudo, re.S)
@@ -258,6 +266,17 @@ def verificar_index() -> None:
     revisar(len(navs) >= 2 and all(n.get("aria-label") for n in navs), "index: navegaciones con aria-label")
     for etiqueta in ("header", "main", "footer"):
         revisar(len(atributos(doc, etiqueta)) >= 1, f"index: landmark <{etiqueta}>")
+
+    # Menú móvil accesible
+    botones_menu = [d for t, d in doc.etiquetas if t == "button" and d.get("id") == "menu-boton"]
+    revisar(len(botones_menu) == 1 and botones_menu[0].get("type") == "button"
+            and botones_menu[0].get("aria-expanded") == "false"
+            and botones_menu[0].get("aria-controls") == "menu-movil"
+            and bool(botones_menu[0].get("aria-label")),
+            "index: botón de menú móvil con aria-expanded, aria-controls y etiqueta")
+    revisar('id="menu-movil"' in crudo and 'class="navegacion"' in crudo,
+            "index: panel de navegación móvil enlazado por aria-controls")
+    revisar('class="navegacion-github"' in crudo, "index: GitHub presente dentro del menú móvil")
 
     # Referencias aria-labelledby -> id existente
     rotas = []
@@ -339,6 +358,29 @@ def verificar_index() -> None:
     revisar("GPL-3.0" in crudo, "index: licencia GPL-3.0 visible")
     revisar("Sin anuncios" in crudo and "Sin telemetría" in crudo, "index: principios visibles")
 
+    # Identidad institucional, dimensiones y filosofía
+    revisar("productos" not in crudo.lower(), "index: no llama «productos» a los proyectos")
+    for dimension in ("Dimensión tecnológica", "Dimensión de conocimiento", "Dimensión artística"):
+        revisar(dimension in crudo, f"index: dimensión visible ({dimension})")
+    revisar("Tecnología libre, conocimiento abierto y creación artística" in crudo,
+            "index: hero integra tecnología, conocimiento y arte")
+    revisar("Tecnología para construir." in crudo and "Conocimiento para comprender." in crudo
+            and "Arte para trascender." in crudo, "index: lema institucional principal")
+    revisar("Tecnología para construir · Conocimiento para comprender · Arte para trascender" in crudo,
+            "index: línea breve de dimensiones en el hero")
+    revisar("Un ecosistema." in crudo and "Una filosofía." in crudo and "Infinitas formas de crear." in crudo,
+            "index: mensaje complementario")
+    revisar("02 — Filosofía" in crudo and ">Filosofía</a>" in crudo,
+            "index: sección y navegación Filosofía")
+    principios = re.findall(r'<li class="principio".*?<h3>(.*?)</h3>', crudo, re.S)
+    nombres_principios = ["Libertad", "Privacidad", "Autonomía", "Excelencia", "Conocimiento", "Creatividad", "Honestidad"]
+    revisar(principios == nombres_principios,
+            f"index: siete principios completos ({len(principios)}: {', '.join(principios)})")
+    revisar("recursos de terceros con sus licencias documentadas en cada proyecto" in crudo,
+            "index: transparencia de licencias y recursos de terceros")
+    revisar('aria-label="Proyectos y código"' in crudo and '<p class="pie-titulo">Proyectos</p>' in crudo,
+            "index: pie nombrado como Proyectos")
+
     # Privacidad y ejecución
     prohibido = [
         "google-analytics", "googletagmanager", "gtag(", "plausible.io", "umami", "hotjar",
@@ -399,6 +441,8 @@ def verificar_404() -> None:
     revisar("Volver al inicio" in crudo and "Ver los proyectos" in crudo, "404: acciones de recuperación")
     revisar(not (RAIZ / "assets/favicon-32.png").exists() or '/assets/favicon-32.png' in crudo,
             "404: usa rutas absolutas para servirse en cualquier ruta")
+    revisar("/css/portal.css?v=4" in crudo, "404: CSS versionado (?v=4)")
+    revisar('>Filosofía</a>' in crudo, "404: navegación usa Filosofía")
 
 
 def verificar_css() -> None:
@@ -426,6 +470,9 @@ def verificar_css() -> None:
     revisar(".saltar:focus" in crudo and "transform: none" in crudo, "css: enlace de salto visible al enfocar")
     revisar("@media (max-width: 760px)" in crudo and "@media (max-width: 520px)" in crudo, "css: puntos de corte móviles")
     revisar(".pie-nav a" in crudo and "min-height: 44px" in crudo, "css: áreas táctiles de 44 px en pie")
+    for token in (".menu-boton {", ".menu-boton[aria-expanded=\"true\"]", ".navegacion.abierta", ".navegacion-github",
+                  ".filosofia-lema", ".filosofia-eco", ".hero-dimensiones"):
+        revisar(token in crudo, f"css: contiene {token}")
 
 
 def verificar_js() -> None:
@@ -443,6 +490,10 @@ def verificar_js() -> None:
     revisar("IntersectionObserver" in crudo, "js: revelado y pausa con IntersectionObserver")
     revisar("visibilitychange" in crudo, "js: pausa al ocultar la pestaña")
     revisar("aria-current" in crudo, "js: navegación activa con aria-current")
+    for token in ("menu-boton", "menu-movil", "aria-expanded", "Escape", "pointerdown", "establecerMenu"):
+        revisar(token in crudo, f"js: menú móvil con {token}")
+    revisar("querySelectorAll('.navegacion a[href^=\"#\"]')" in crudo,
+            "js: enlaces de sección separados del enlace externo del menú")
     revisar(re.search(r"Math\.min\(window\.devicePixelRatio \|\| 1, 2\)", crudo) is not None,
             "js: canvas adaptado a DPR")
     node = shutil.which("node")

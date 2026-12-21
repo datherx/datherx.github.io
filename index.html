@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DatherX — Tres proyectos, un mismo horizonte</title>
-<meta name="description" content="DatherX OS, DatherX Academia y MONARCA: software libre, hecho en México y en español de México. Sin anuncios, sin compras y sin rastrearte.">
+<meta name="description" content="Tecnología libre, conocimiento abierto y creación artística: DatherX OS, DatherX Academia y MONARCA, tres proyectos independientes hechos en México.">
 <meta name="author" content="DatherX">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="canonical" href="https://datherx.github.io/">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="DatherX">
 <meta property="og:url" content="https://datherx.github.io/">
 <meta property="og:title" content="DatherX — Tres proyectos, un mismo horizonte">
-<meta property="og:description" content="DatherX OS, DatherX Academia y MONARCA: software libre, hecho en México y en español de México. Sin anuncios, sin compras y sin rastrearte.">
+<meta property="og:description" content="Tecnología libre, conocimiento abierto y creación artística: DatherX OS, DatherX Academia y MONARCA, tres proyectos independientes hechos en México.">
 <meta property="og:image" content="https://datherx.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,13 +25,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@DatherX_MX">
 <meta name="twitter:title" content="DatherX — Tres proyectos, un mismo horizonte">
-<meta name="twitter:description" content="DatherX OS, DatherX Academia y MONARCA: software libre, hecho en México y en español de México.">
+<meta name="twitter:description" content="Tecnología libre, conocimiento abierto y creación artística: DatherX OS, DatherX Academia y MONARCA, tres proyectos independientes hechos en México.">
 <meta name="twitter:image" content="https://datherx.github.io/assets/og.png">
 
 <link rel="icon" href="assets/isotipo.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/isotipo-180.png">
-<link rel="stylesheet" href="css/portal.css?v=3">
+<link rel="preload" href="assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/portal.css?v=4">
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/portal.js" defer></script>
 <script type="application/ld+json">
@@ -41,7 +43,7 @@
   "name": "DatherX",
   "url": "https://datherx.github.io/",
   "inLanguage": "es-MX",
-  "description": "DatherX OS, DatherX Academia y MONARCA: software libre, hecho en México y en español de México.",
+  "description": "Tecnología libre, conocimiento abierto y creación artística: DatherX OS, DatherX Academia y MONARCA, tres proyectos independientes hechos en México.",
   "publisher": {
     "@type": "Organization",
     "name": "DatherX",
@@ -70,10 +72,18 @@
       <span class="marca-texto">Dather<span>X</span></span>
     </a>
 
-    <nav class="navegacion" aria-label="Secciones del portal">
+    <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <span class="menu-boton-lineas" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
+    <nav class="navegacion" id="menu-movil" aria-label="Secciones del portal">
       <a href="#proyectos">Proyectos</a>
-      <a href="#principios">Principios</a>
+      <a href="#principios">Filosofía</a>
       <a href="#codigo">Código</a>
+      <a class="navegacion-github" href="https://github.com/datherx">
+        GitHub
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
     </nav>
 
     <a class="boton boton-mini boton-fantasma boton-github" href="https://github.com/datherx">
@@ -115,10 +125,10 @@
   </div>
 
   <div class="contenedor hero-contenido">
-    <p class="sobrelinea entrada" style="--retraso:.05s">DatherX · Hecho en México</p>
+    <p class="sobrelinea entrada" style="--retraso:.05s">DatherX · Ecosistema independiente · Hecho en México</p>
     <h1 id="titulo-hero" class="entrada" style="--retraso:.14s">Tres proyectos.<br>
     <em>Un mismo horizonte.</em></h1>
-    <p class="hero-texto entrada" style="--retraso:.26s">DatherX OS, DatherX Academia y MONARCA. Tres productos independientes con una misma convicción: el software puede ser libre, cuidado y en español de México. Sin anuncios, sin compras, sin rastrearte.</p>
+    <p class="hero-texto entrada" style="--retraso:.26s">Tecnología libre, conocimiento abierto y creación artística. Tres proyectos independientes —DatherX OS, DatherX Academia y MONARCA— con una misma filosofía: libertad, privacidad y honestidad. Sin anuncios, sin compras, sin rastrearte.</p>
     <div class="hero-acciones entrada" style="--retraso:.38s">
       <a class="boton boton-oro" href="#proyectos">
         Explorar los proyectos
@@ -129,7 +139,8 @@
         <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
     </div>
-    <ul class="hero-sellos entrada" style="--retraso:.5s" aria-label="Principios de DatherX">
+    <p class="hero-dimensiones entrada" style="--retraso:.46s">Tecnología para construir · Conocimiento para comprender · Arte para trascender</p>
+    <ul class="hero-sellos entrada" style="--retraso:.56s" aria-label="Principios de DatherX">
       <li>Libre · GPL-3.0</li>
       <li>Sin anuncios</li>
       <li>Sin telemetría</li>
@@ -169,14 +180,14 @@
     <header class="seccion-cabeza" data-reveal>
       <p class="sobrelinea">01 — Proyectos</p>
       <h2 id="titulo-proyectos">Tres horizontes.<br><span>Un mismo origen.</span></h2>
-      <p class="seccion-intro">Cada proyecto crece por su lado y se publica cuando está listo. Estos son los tres, con su estado real —sin promesas infladas—.</p>
+      <p class="seccion-intro">Cada proyecto crece por su lado y se publica cuando está listo. Tres dimensiones de un mismo ecosistema, con su estado real —sin promesas infladas—.</p>
     </header>
 
     <div class="proyectos-lista">
 
       <article class="proyecto" data-reveal aria-labelledby="titulo-os">
         <div class="proyecto-info">
-          <p class="proyecto-meta"><span class="proyecto-num">01</span><span class="proyecto-tipo">Sistema operativo</span></p>
+          <p class="proyecto-meta"><span class="proyecto-num">01</span><span class="proyecto-tipo">Dimensión tecnológica</span></p>
           <h3 class="proyecto-titulo" id="titulo-os">DatherX <span>OS</span></h3>
           <p class="proyecto-lema">El sistema que aún no existe, ya en camino.</p>
           <p class="proyecto-texto">Un sistema operativo mexicano, en español de México y libre. La 0.4.0 «Obsidiana» ya está publicada sobre Debian 13; la 0.5 «Ámbar» se está construyendo desde cero sobre Linux From Scratch.</p>
@@ -232,10 +243,10 @@
 
       <article class="proyecto proyecto-invertido" data-reveal aria-labelledby="titulo-academia">
         <div class="proyecto-info">
-          <p class="proyecto-meta"><span class="proyecto-num">02</span><span class="proyecto-tipo">Educación abierta</span></p>
+          <p class="proyecto-meta"><span class="proyecto-num">02</span><span class="proyecto-tipo">Dimensión de conocimiento</span></p>
           <h3 class="proyecto-titulo" id="titulo-academia">DatherX <span>Academia</span></h3>
           <p class="proyecto-lema">Aprender investigando, no memorizando.</p>
-          <p class="proyecto-texto">Una biblioteca escolar viva: 23 fichas de 8 materias, con fuentes verificables, conexiones entre temas y rutas de estudio. Sin cuentas, sin base de datos y sin IA. Solo conocimiento que se puede comprobar.</p>
+          <p class="proyecto-texto">Un entorno abierto de aprendizaje: 23 fichas de 8 materias, con fuentes verificables, conexiones entre temas y rutas de estudio. Sin cuentas, sin base de datos y sin IA. Solo conocimiento que se puede comprobar.</p>
           <p class="proyecto-etiquetas">
             <span class="etiqueta etiqueta-viva"><i aria-hidden="true"></i>23 fichas · 8 materias</span>
             <span class="etiqueta">Sin cuentas ni backend</span>
@@ -276,10 +287,10 @@
 
       <article class="proyecto" data-reveal aria-labelledby="titulo-monarca">
         <div class="proyecto-info">
-          <p class="proyecto-meta"><span class="proyecto-num">03</span><span class="proyecto-tipo">Experiencia audiovisual</span></p>
+          <p class="proyecto-meta"><span class="proyecto-num">03</span><span class="proyecto-tipo">Dimensión artística</span></p>
           <h3 class="proyecto-titulo" id="titulo-monarca">MONARCA</h3>
           <p class="proyecto-lema">El último horizonte.</p>
-          <p class="proyecto-texto">Una experiencia interactiva original inspirada en la migración de la mariposa monarca. El Capítulo I «El despertar» ya se puede jugar: mantén pulsado para aletear, suelta para planear y sigue las corrientes térmicas hasta el santuario. Sin anuncios, sin compras y sin red.</p>
+          <p class="proyecto-texto">Una experiencia artística original inspirada en la migración de la mariposa monarca y los paisajes mexicanos. El Capítulo I «El despertar» ya se puede jugar: mantén pulsado para aletear, suelta para planear y sigue las corrientes térmicas hasta el santuario. Sin anuncios, sin compras y sin red.</p>
           <p class="proyecto-etiquetas">
             <span class="etiqueta etiqueta-viva"><i aria-hidden="true"></i>Capítulo I jugable</span>
             <span class="etiqueta">100 % offline</span>
@@ -379,43 +390,71 @@
 </section>
 
 <section class="seccion principios" id="principios" aria-labelledby="titulo-principios">
-  <div class="contenedor principios-rejilla">
-    <header class="principios-cabeza" data-reveal>
-      <p class="sobrelinea">02 — Principios</p>
-      <h2 id="titulo-principios">Lo que no cambia<br><span>entre proyectos.</span></h2>
-      <p class="seccion-intro">DatherX OS, Academia y MONARCA se hacen por separado, pero comparten reglas. No son un eslogan: son la razón por la que existen.</p>
+  <div class="contenedor">
+    <header class="seccion-cabeza filosofia-cabeza" data-reveal>
+      <p class="sobrelinea">02 — Filosofía</p>
+      <h2 id="titulo-principios" class="filosofia-lema">Tecnología para construir.<br>Conocimiento para comprender.<br><span>Arte para trascender.</span></h2>
+      <p class="seccion-intro filosofia-intro">DatherX es una iniciativa independiente que integra tecnología libre, conocimiento abierto y creación artística. No es una empresa tecnológica ni un catálogo comercial: es un ecosistema donde construir, comprender y expresar comparten principios.</p>
     </header>
 
-    <ol class="principios-lista">
-      <li class="principio" data-reveal style="--d:.04s">
-        <span class="principio-num" aria-hidden="true">01</span>
-        <div>
-          <h3>Libre de verdad</h3>
-          <p>Todo el código está bajo GPL-3.0-or-later: puedes leerlo, usarlo, modificarlo y compartirlo. Sin licencias por equipo ni cajas negras.</p>
-        </div>
-      </li>
-      <li class="principio" data-reveal style="--d:.08s">
-        <span class="principio-num" aria-hidden="true">02</span>
-        <div>
-          <h3>En español de México</h3>
-          <p>Interfaces, textos y decisiones pensadas para quien vive aquí. No es una traducción de último minuto: el idioma forma parte del diseño.</p>
-        </div>
-      </li>
-      <li class="principio" data-reveal style="--d:.12s">
-        <span class="principio-num" aria-hidden="true">03</span>
-        <div>
-          <h3>Sin letras chiquitas</h3>
-          <p>Nada de anuncios, compras, cuentas ni telemetría. Lo que es gratis, es gratis; nada compite por tu atención.</p>
-        </div>
-      </li>
-      <li class="principio" data-reveal style="--d:.16s">
-        <span class="principio-num" aria-hidden="true">04</span>
-        <div>
-          <h3>Hecho para durar sin red</h3>
-          <p>Academia se lee sin servidor, MONARCA vuela sin conexión y el código queda a la vista. Lo que no necesita internet, no lo pide.</p>
-        </div>
-      </li>
-    </ol>
+    <div class="principios-rejilla">
+      <header class="principios-cabeza" data-reveal>
+        <p class="filosofia-eco">Un ecosistema.<br>Una filosofía.<br><span>Infinitas formas de crear.</span></p>
+        <p class="seccion-intro">Siete principios sostienen a DatherX OS, DatherX Academia y MONARCA. No son un eslogan: son la razón por la que existen. Hecho en México, en español de México.</p>
+      </header>
+
+      <ol class="principios-lista">
+        <li class="principio" data-reveal style="--d:.04s">
+          <span class="principio-num" aria-hidden="true">01</span>
+          <div>
+            <h3>Libertad</h3>
+            <p>Software libre, estándares abiertos y licencias documentadas. El código propio de DatherX está bajo GPL-3.0-or-later: puedes estudiarlo, modificarlo y compartirlo. Los componentes de terceros conservan sus propias licencias.</p>
+          </div>
+        </li>
+        <li class="principio" data-reveal style="--d:.08s">
+          <span class="principio-num" aria-hidden="true">02</span>
+          <div>
+            <h3>Privacidad</h3>
+            <p>Privacidad por diseño: sin cuentas innecesarias, rastreadores ni telemetría invasiva. Los datos se quedan contigo y explicamos con honestidad cualquier tratamiento.</p>
+          </div>
+        </li>
+        <li class="principio" data-reveal style="--d:.12s">
+          <span class="principio-num" aria-hidden="true">03</span>
+          <div>
+            <h3>Autonomía</h3>
+            <p>Menos dependencias de servicios externos. Academia se lee sin servidor, MONARCA vuela sin conexión y los formatos abiertos permiten exportar lo tuyo.</p>
+          </div>
+        </li>
+        <li class="principio" data-reveal style="--d:.16s">
+          <span class="principio-num" aria-hidden="true">04</span>
+          <div>
+            <h3>Excelencia</h3>
+            <p>Ingeniería rigurosa, seguridad por diseño, rendimiento medible y pruebas reproducibles. La accesibilidad y la calidad visual también se comprueban.</p>
+          </div>
+        </li>
+        <li class="principio" data-reveal style="--d:.2s">
+          <span class="principio-num" aria-hidden="true">05</span>
+          <div>
+            <h3>Conocimiento</h3>
+            <p>Investigación, pensamiento crítico y documentación abierta. Academia documenta fuentes, conexiones y límites en cada ficha.</p>
+          </div>
+        </li>
+        <li class="principio" data-reveal style="--d:.24s">
+          <span class="principio-num" aria-hidden="true">06</span>
+          <div>
+            <h3>Creatividad</h3>
+            <p>Libertad artística y experimentación. MONARCA es una obra original sobre la migración de la mariposa monarca y los paisajes mexicanos; no un curso ni una demo.</p>
+          </div>
+        </li>
+        <li class="principio" data-reveal style="--d:.28s">
+          <span class="principio-num" aria-hidden="true">07</span>
+          <div>
+            <h3>Honestidad</h3>
+            <p>No declaramos lo que no hemos verificado. Distinguimos lo publicado, lo que está en desarrollo y lo pendiente, con sus límites a la vista.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -428,9 +467,9 @@
         <path d="M114 142 L64 192" stroke="#F2F0EB" stroke-width="18"/>
       </svg>
       <div class="codigo-texto">
-        <p class="sobrelinea">03 — Código abierto</p>
+        <p class="sobrelinea">03 — Código y transparencia</p>
         <h2 id="titulo-codigo">Nada que esconder.<br><span>Todo en GitHub.</span></h2>
-        <p>Código, pruebas y documentación a la vista. La misma libertad con la que se usa es la que permite revisarlo y mejorarlo.</p>
+        <p>Código, pruebas y documentación a la vista. La misma libertad con la que se usa es la que permite revisarlo y mejorarlo. Código propio GPL-3.0-or-later, tipografías SIL OFL 1.1 y recursos de terceros con sus licencias documentadas en cada proyecto.</p>
       </div>
       <ul class="repos">
         <li>
@@ -480,11 +519,11 @@
         </svg>
         <span class="marca-texto">Dather<span>X</span></span>
       </a>
-      <p>Software libre, hecho en México.<br>Tres horizontes, un mismo origen.</p>
+      <p>Tecnología libre, conocimiento abierto<br>y creación artística desde México.</p>
     </div>
 
-    <nav class="pie-nav" aria-label="Productos y código">
-      <p class="pie-titulo">Productos</p>
+    <nav class="pie-nav" aria-label="Proyectos y código">
+      <p class="pie-titulo">Proyectos</p>
       <a href="https://datherx.github.io/datherx/">DatherX OS</a>
       <a href="https://datherx.github.io/datherx/academy/">DatherX Academia</a>
       <a href="https://datherx.github.io/monarca/">MONARCA</a>
