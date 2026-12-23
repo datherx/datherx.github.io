@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="assets/isotipo-180.png">
 <link rel="preload" href="assets/fuentes/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fuentes/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/portal.css?v=4">
+<link rel="stylesheet" href="css/portal.css?v=5">
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/portal.js" defer></script>
 <script type="application/ld+json">
@@ -79,6 +79,7 @@
     <nav class="navegacion" id="menu-movil" aria-label="Secciones del portal">
       <a href="#proyectos">Proyectos</a>
       <a href="#principios">Filosofía</a>
+      <a href="#novedades">Novedades</a>
       <a href="#codigo">Código</a>
       <a class="navegacion-github" href="https://github.com/datherx">
         GitHub
@@ -458,6 +459,59 @@
   </div>
 </section>
 
+<section class="seccion novedades" id="novedades" aria-labelledby="titulo-novedades">
+  <div class="contenedor">
+    <header class="seccion-cabeza" data-reveal>
+      <p class="sobrelinea">03 — Novedades</p>
+      <h2 id="titulo-novedades">Lo que ya está.<br><span>Lo que sigue en camino.</span></h2>
+      <p class="seccion-intro">Avances con fecha, sin anuncios anticipados. Cada entrada corresponde a algo publicado o en desarrollo comprobable.</p>
+    </header>
+
+    <ol class="novedades-lista">
+      <li class="novedad" data-reveal>
+        <time class="novedad-fecha" datetime="2026-12-22">22 dic 2026</time>
+        <div class="novedad-cuerpo">
+          <p class="novedad-proyecto">DatherX OS</p>
+          <h3>0.5 «Ámbar» arranca sobre Linux From Scratch</h3>
+          <p>La nueva base LFS 13.1-systemd ya levanta en BIOS y UEFI, incluido el arranque desde USB, con escritorio propio, visor Rust/WebKitGTK y Academia sin conexión. Sigue en desarrollo: faltan las pruebas en hardware real y activar la batería de tests antes de publicarla.</p>
+        </div>
+      </li>
+      <li class="novedad" data-reveal style="--d:.05s">
+        <time class="novedad-fecha" datetime="2026-12-20">20 dic 2026</time>
+        <div class="novedad-cuerpo">
+          <p class="novedad-proyecto">Portal DatherX</p>
+          <h3>Nueva identidad de ecosistema</h3>
+          <p>El portal principal se renueva para presentar a DatherX como un ecosistema independiente de tecnología, conocimiento y arte, con Filosofía, transparencia y enlaces a los tres proyectos.</p>
+        </div>
+      </li>
+      <li class="novedad" data-reveal style="--d:.1s">
+        <time class="novedad-fecha" datetime="2026-12-20">20 dic 2026</time>
+        <div class="novedad-cuerpo">
+          <p class="novedad-proyecto">MONARCA</p>
+          <h3>Capítulo I «El despertar» abierto al público</h3>
+          <p>La experiencia sobre la migración de la mariposa monarca y los paisajes mexicanos ya se puede jugar en el navegador y sin conexión, sin anuncios ni compras.</p>
+        </div>
+      </li>
+      <li class="novedad" data-reveal style="--d:.15s">
+        <time class="novedad-fecha" datetime="2026-12-17">17 dic 2026</time>
+        <div class="novedad-cuerpo">
+          <p class="novedad-proyecto">DatherX Academia</p>
+          <h3>23 fichas, 8 materias y flujo de investigación</h3>
+          <p>Academia incorpora Wiki, relaciones tipadas entre fichas y el proceso tema → investigación → borrador propuesto. Todo es estático y funciona sin conexión: sin cuentas ni backend.</p>
+        </div>
+      </li>
+      <li class="novedad" data-reveal style="--d:.2s">
+        <time class="novedad-fecha" datetime="2026-12-16">16 dic 2026</time>
+        <div class="novedad-cuerpo">
+          <p class="novedad-proyecto">DatherX OS</p>
+          <h3>0.4.0 «Obsidiana» publicada</h3>
+          <p>La edición estable sobre Debian 13 está disponible en Archive.org. La 0.5 «Ámbar» se construye desde cero sobre Linux From Scratch y sigue en desarrollo.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <section class="codigo" id="codigo" aria-labelledby="titulo-codigo">
   <div class="contenedor">
     <div class="codigo-panel" data-reveal>
@@ -467,7 +521,7 @@
         <path d="M114 142 L64 192" stroke="#F2F0EB" stroke-width="18"/>
       </svg>
       <div class="codigo-texto">
-        <p class="sobrelinea">03 — Código y transparencia</p>
+        <p class="sobrelinea">04 — Código y transparencia</p>
         <h2 id="titulo-codigo">Nada que esconder.<br><span>Todo en GitHub.</span></h2>
         <p>Código, pruebas y documentación a la vista. La misma libertad con la que se usa es la que permite revisarlo y mejorarlo. Código propio GPL-3.0-or-later, tipografías SIL OFL 1.1 y recursos de terceros con sus licencias documentadas en cada proyecto.</p>
       </div>

@@ -489,6 +489,16 @@ textarea {
   flex: 0 0 auto;
   background: linear-gradient(90deg, rgba(201, 162, 39, .2), var(--oro));
 }
+.sobrelinea::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-left: 2px;
+  flex: 0 0 auto;
+  background: var(--oro);
+  opacity: .8;
+  transform: rotate(45deg);
+}
 .hero h1 {
   max-width: 980px;
   margin: 0 0 28px;
@@ -1414,6 +1424,78 @@ textarea {
   line-height: 1.7;
 }
 
+/* Novedades --------------------------------------------------------------- */
+.novedades {
+  background:
+    radial-gradient(760px 480px at 100% 0%, rgba(201, 162, 39, .035), transparent 62%),
+    var(--onix);
+}
+.novedades-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(242, 240, 235, .12);
+}
+.novedad {
+  display: grid;
+  grid-template-columns: minmax(128px, 176px) minmax(0, 1fr);
+  gap: clamp(18px, 4vw, 58px);
+  padding: clamp(24px, 3vw, 34px) 0;
+  border-bottom: 1px solid rgba(242, 240, 235, .12);
+}
+.novedad-fecha {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 4px;
+  color: var(--oro-luz);
+  font-family: var(--fuente-titulo);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.novedad-fecha::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-top: .45em;
+  flex: 0 0 auto;
+  background: var(--oro);
+  transform: rotate(45deg);
+}
+.novedad-cuerpo {
+  min-width: 0;
+}
+.novedad-proyecto {
+  margin: 0 0 6px;
+  color: var(--texto-tenue);
+  font-size: .67rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.novedad h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.3rem, 2.1vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  transition: color .3s ease;
+}
+.novedad:hover h3 {
+  color: var(--oro-palido);
+}
+.novedad-cuerpo > p:last-child {
+  max-width: 64ch;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: .97rem;
+  line-height: 1.7;
+}
+
 /* Código ------------------------------------------------------------------ */
 .codigo {
   padding: clamp(64px, 8vw, 104px) 0 clamp(88px, 11vw, 140px);
@@ -1615,7 +1697,11 @@ textarea {
   justify-content: space-between;
   gap: 18px;
   padding-top: 20px;
-  border-top: 1px solid rgba(242, 240, 235, .08);
+  border-top: 0;
+  background-image: linear-gradient(90deg, rgba(242, 240, 235, .08), rgba(201, 162, 39, .32) 50%, rgba(242, 240, 235, .08));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: top;
   color: var(--texto-tenue);
   font-size: .78rem;
 }
@@ -1803,6 +1889,13 @@ textarea {
   }
   .hero .sobrelinea::before {
     margin-top: .65em;
+  }
+  .hero .sobrelinea::after {
+    display: none;
+  }
+  .novedad {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
   }
   .hero-mariposa {
     display: none;

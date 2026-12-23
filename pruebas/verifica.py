@@ -230,7 +230,7 @@ def verificar_index() -> None:
     revisar(meta_prop(doc, "og:locale") == "es_MX", "index: og:locale es_MX")
     revisar('hreflang="es-MX"' in crudo and 'hreflang="x-default"' in crudo, "index: hreflang es-MX y x-default")
     revisar('name="theme-color" content="#0B0B0C"' in crudo, "index: theme-color ónix")
-    revisar(re.search(r'css/portal\.css\?v=4', crudo) is not None, "index: CSS versionado (?v=4)")
+    revisar(re.search(r'css/portal\.css\?v=5', crudo) is not None, "index: CSS versionado (?v=5)")
     preloads = [d.get("href", "") for t, d in doc.etiquetas if t == "link" and "preload" in d.get("rel", "").split()]
     revisar("assets/fuentes/SpaceGrotesk-Medium.ttf" in preloads and "assets/fuentes/Inter-Regular.ttf" in preloads,
             "index: precarga de las dos fuentes principales")
@@ -248,16 +248,16 @@ def verificar_index() -> None:
     # Estructura y jerarquía
     ids = doc.ids
     revisar(len(ids) == len(set(ids)), "index: sin id duplicados")
-    for requerido in ("inicio", "proyectos", "principios", "codigo", "cabecera", "progreso", "horizonte", "titulo-os", "titulo-academia", "titulo-monarca"):
+    for requerido in ("inicio", "proyectos", "principios", "novedades", "codigo", "cabecera", "progreso", "horizonte", "titulo-os", "titulo-academia", "titulo-monarca", "titulo-novedades"):
         if requerido not in ids:
             fallo(f"index: falta id #{requerido}")
-    revisar({"inicio", "proyectos", "principios", "codigo", "cabecera", "progreso", "horizonte"}.issubset(ids),
+    revisar({"inicio", "proyectos", "principios", "novedades", "codigo", "cabecera", "progreso", "horizonte"}.issubset(ids),
             "index: anclas principales presentes")
     h1 = doc.textos_por_tag.get("h1", [])
     revisar(len(h1) == 1, f"index: un solo h1 ({len(h1)})")
     revisar(h1 == ["Tres proyectos. Un mismo horizonte."], "index: texto del h1 con separación accesible")
     h2 = doc.textos_por_tag.get("h2", [])
-    revisar(len(h2) >= 3, f"index: al menos 3 h2 ({len(h2)})")
+    revisar(len(h2) >= 4, f"index: al menos 4 h2 ({len(h2)})")
     main = atributos(doc, "main")
     revisar(len(main) == 1 and main[0].get("id") == "contenido", "index: un landmark main#contenido")
 
@@ -372,6 +372,21 @@ def verificar_index() -> None:
             "index: mensaje complementario")
     revisar("02 — Filosofía" in crudo and ">Filosofía</a>" in crudo,
             "index: sección y navegación Filosofía")
+    revisar("03 — Novedades" in crudo and ">Novedades</a>" in crudo,
+            "index: sección y navegación Novedades")
+    revisar("04 — Código y transparencia" in crudo,
+            "index: sección Código renumerada como 04")
+    novedades = re.findall(r'<li class="novedad".*?</li>', crudo, re.S)
+    revisar(len(novedades) == 5, f"index: cinco novedades fechadas ({len(novedades)})")
+    fechas_novedades = re.findall(r'<time class="novedad-fecha" datetime="(\d{4}-\d{2}-\d{2})">', crudo)
+    revisar(fechas_novedades == ["2026-12-22", "2026-12-20", "2026-12-20", "2026-12-17", "2026-12-16"],
+            f"index: fechas de Novedades verificables ({fechas_novedades})")
+    proyectos_novedades = re.findall(r'<p class="novedad-proyecto">(.*?)</p>', crudo)
+    revisar(proyectos_novedades == ["DatherX OS", "Portal DatherX", "MONARCA", "DatherX Academia", "DatherX OS"],
+            f"index: Novedades cubre los proyectos ({proyectos_novedades})")
+    revisar("0.5 «Ámbar» arranca sobre Linux From Scratch" in novedades[0]
+            and "BIOS y UEFI" in novedades[0] and "en desarrollo" in novedades[0],
+            "index: novedad de OS 0.5 con estado real y sin declararla publicada")
     principios = re.findall(r'<li class="principio".*?<h3>(.*?)</h3>', crudo, re.S)
     nombres_principios = ["Libertad", "Privacidad", "Autonomía", "Excelencia", "Conocimiento", "Creatividad", "Honestidad"]
     revisar(principios == nombres_principios,
@@ -441,8 +456,9 @@ def verificar_404() -> None:
     revisar("Volver al inicio" in crudo and "Ver los proyectos" in crudo, "404: acciones de recuperación")
     revisar(not (RAIZ / "assets/favicon-32.png").exists() or '/assets/favicon-32.png' in crudo,
             "404: usa rutas absolutas para servirse en cualquier ruta")
-    revisar("/css/portal.css?v=4" in crudo, "404: CSS versionado (?v=4)")
+    revisar("/css/portal.css?v=5" in crudo, "404: CSS versionado (?v=5)")
     revisar('>Filosofía</a>' in crudo, "404: navegación usa Filosofía")
+    revisar('/#novedades' in crudo and '>Novedades</a>' in crudo, "404: navegación incluye Novedades")
 
 
 def verificar_css() -> None:
@@ -471,7 +487,8 @@ def verificar_css() -> None:
     revisar("@media (max-width: 760px)" in crudo and "@media (max-width: 520px)" in crudo, "css: puntos de corte móviles")
     revisar(".pie-nav a" in crudo and "min-height: 44px" in crudo, "css: áreas táctiles de 44 px en pie")
     for token in (".menu-boton {", ".menu-boton[aria-expanded=\"true\"]", ".navegacion.abierta", ".navegacion-github",
-                  ".filosofia-lema", ".filosofia-eco", ".hero-dimensiones"):
+                  ".filosofia-lema", ".filosofia-eco", ".hero-dimensiones", ".novedades {", ".novedad-fecha",
+                  ".sobrelinea::after"):
         revisar(token in crudo, f"css: contiene {token}")
 
 

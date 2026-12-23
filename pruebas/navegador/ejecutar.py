@@ -168,7 +168,7 @@ def prueba_carga(ctx: Ctx):
     ctx.check(datos["ld"], "JSON-LD inválido")
     ctx.igual(datos["h1"], 1, "un solo h1")
     ctx.igual(datos["main"], 1, "un solo main")
-    ctx.check(datos["h2"] >= 3, "faltan h2")
+    ctx.check(datos["h2"] >= 4, "faltan h2")
     ctx.check(datos["fuentes"] == "loaded" and datos["sg"] and datos["inter"], "fuentes no cargadas")
     errores = [f for f in datos["cargadas"] if f.endswith("error")]
     ctx.check(not errores, f"fuentes con error: {errores}")
@@ -282,10 +282,11 @@ def prueba_proyectos(ctx: Ctx):
               ["Dimensión tecnológica", "Dimensión de conocimiento", "Dimensión artística"],
               "dimensión de cada proyecto")
     ctx.igual(datos["h1"], "Tres proyectos. Un mismo horizonte.", "h1 inesperado")
-    ctx.check(len(datos["h2"]) == 3, f"h2 inesperados: {datos['h2']}")
+    ctx.check(len(datos["h2"]) == 4, f"h2 inesperados: {datos['h2']}")
     ctx.check(any("Tecnología para construir." in h and "Conocimiento para comprender." in h and "Arte para trascender." in h
                   for h in datos["h2"]), "lema institucional ausente en Filosofía")
-    ctx.igual(datos["navTexto"], ["Proyectos", "Filosofía", "Código"], "enlaces de navegación")
+    ctx.check(any("Lo que ya está." in h for h in datos["h2"]), "título de Novedades ausente")
+    ctx.igual(datos["navTexto"], ["Proyectos", "Filosofía", "Novedades", "Código"], "enlaces de navegación")
     ctx.check("productos" not in datos["textoPagina"], "la portada llama «productos» a los proyectos")
 
     hosts = {e["host"] for e in datos["enlaces"]}
@@ -427,6 +428,7 @@ def prueba_revelado_navegacion(ctx: Ctx):
     r1 = estado_seccion("#proyectos", "Proyectos")
     ctx.check(0.02 < r1["progreso"] < 0.98, f"progreso raro en Proyectos: {r1['progreso']}")
     estado_seccion("#principios", "Filosofía")
+    estado_seccion("#novedades", "Novedades")
     estado_seccion("#codigo", "Código")
     ctx.js("window.scrollTo(0, document.documentElement.scrollHeight); return true;")
     ctx.sleep(0.25)
@@ -613,10 +615,10 @@ def prueba_movil(ctx: Ctx):
     ctx.check(menu["rect"]["left"] >= 10 and menu["rect"]["right"] <= menu["inner"][0] - 10
               and menu["rect"]["top"] >= 60 and menu["rect"]["bottom"] <= menu["inner"][1],
               f"panel móvil fuera del viewport: {menu['rect']}")
-    ctx.igual([e["texto"] for e in menu["enlaces"]], ["Proyectos", "Filosofía", "Código", "GitHub"],
+    ctx.igual([e["texto"] for e in menu["enlaces"]], ["Proyectos", "Filosofía", "Novedades", "Código", "GitHub"],
               "enlaces del menú móvil")
     ctx.igual([e["href"] for e in menu["enlaces"]],
-              ["#proyectos", "#principios", "#codigo", "https://github.com/datherx"],
+              ["#proyectos", "#principios", "#novedades", "#codigo", "https://github.com/datherx"],
               "destinos del menú móvil")
     for enlace in menu["enlaces"]:
         ctx.check(enlace["visible"] and enlace["h"] >= 44 and enlace["dentro"],
@@ -787,7 +789,7 @@ def prueba_movil(ctx: Ctx):
     """)
     ctx.check(menu320["abierta"] and menu320["dentro"] and menu320["overflow"] <= 0,
               f"menú móvil desbordado o fuera de 320 px: {menu320}")
-    ctx.check(all(h >= 44 for h in menu320["alturas"]) and len(menu320["alturas"]) == 4,
+    ctx.check(all(h >= 44 for h in menu320["alturas"]) and len(menu320["alturas"]) == 5,
               f"enlaces del menú a 320 px: {menu320['alturas']}")
 
 
@@ -983,6 +985,7 @@ def tomar_capturas(ctx: Ctx) -> None:
                              ("article.proyecto:nth-of-type(2)", "escritorio-academia"),
                              ("article.proyecto:nth-of-type(3)", "escritorio-monarca"),
                              ("#principios", "escritorio-principios"),
+                             ("#novedades", "escritorio-novedades"),
                              ("#codigo", "escritorio-codigo")):
         ctx.ir(selector, "center")
         ctx.sleep(0.5)
@@ -1008,6 +1011,7 @@ def tomar_capturas(ctx: Ctx) -> None:
                              ("article.proyecto:nth-of-type(2)", "movil-academia"),
                              ("article.proyecto:nth-of-type(3)", "movil-monarca"),
                              ("#principios", "movil-principios"),
+                             ("#novedades", "movil-novedades"),
                              ("#codigo", "movil-codigo")):
         ctx.ir(selector, "center")
         ctx.sleep(0.45)

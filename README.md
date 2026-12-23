@@ -26,6 +26,9 @@ organización.
   Arte para trascender.» La sección «Filosofía» (`#principios`) desarrolla el
   lema y siete principios: Libertad, Privacidad, Autonomía, Excelencia,
   Conocimiento, Creatividad y Honestidad.
+- La sección «Novedades» (`#novedades`) reúne avances fechados y
+  comprobables de los tres proyectos (portal, MONARCA, Academia y OS, incluido
+  el avance de la 0.5 «Ámbar» sobre LFS el 22-12-2026, sin darla por publicada).
 - La sección «Código y transparencia» (`#codigo`) declara el código propio
   GPL-3.0-or-later, las tipografías SIL OFL 1.1 y los recursos de terceros con
   sus licencias documentadas en cada proyecto.
@@ -45,9 +48,9 @@ organización.
 - HTML semántico, enlace para saltar al contenido, foco visible, áreas
   táctiles de al menos 44 px y contraste cuidado.
 - Menú móvil accesible a partir de 760 px: botón de 44×44 px con
-  `aria-expanded` y `aria-controls`, panel con Proyectos, Filosofía, Código y
-  GitHub, cierre con Escape (devolviendo el foco al botón), con clic fuera y al
-  elegir una sección.
+  `aria-expanded` y `aria-controls`, panel con Proyectos, Filosofía, Novedades,
+  Código y GitHub, cierre con Escape (devolviendo el foco al botón), con clic
+  fuera y al elegir una sección.
 - Sin cookies, sin analítica, sin `localStorage` y sin anuncios.
 
 ## Estructura
@@ -110,6 +113,17 @@ canvas con píxeles pintados, enlaces de los tres proyectos, revelado al
 scroll, cabecera/progreso, navegación activa, foco, áreas táctiles, móvil,
 menú móvil accesible (apertura, cierre con botón, Escape, clic fuera y al
 elegir enlace, sin desbordes a 390 y 320 px) y `prefers-reduced-motion`.
+
+## Estado de publicación
+
+Segunda pasada publicada en `main` el 2026-12-22 (autorizada por el usuario):
+sección «Novedades» fechada —con la entrada del avance de OS 0.5 «Ámbar» sobre
+LFS del 22-12, aún en desarrollo—, acentos finos y `portal.css?v=5`. Pruebas
+ejecutadas: `verifica.py` 159 OK / 0 fallos; navegador Firefox/Marionette 9/9;
+`node --check` sin errores; `tidy -qe` 0 errores (solo avisos de SVG/empty);
+contraste WCAG AA real con muestreo de píxeles de la página renderizada 0
+fallos (mínimo 5.11:1, 1440 px y 500 px con menú abierto; estilos sin cambios
+desde esa medición).
 
 ## Publicación
 
