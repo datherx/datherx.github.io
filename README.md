@@ -137,6 +137,13 @@ piloto de Informática y la auditoría CS2023 del 23-12. Pruebas: `verifica.py`
 163 OK / 0 fallos; navegador Firefox/Marionette 9/9; `node --check` sin
 errores; `tidy -qe` 0 errores. Contraste sin cambios de estilos de texto.
 
+Segunda actualización del 2026-12-23: se añade la novedad de las cuatro
+materias nuevas de Academia (Historia, Filosofía, Arquitectura y Economía),
+79 fichas en 12 materias, y el retiro de la página Visión; la lista de
+Novedades pasa a siete entradas. Pruebas: `verifica.py` 164 OK / 0 fallos;
+navegador Firefox/Marionette 9/9; `node --check` sin errores; `tidy -qe` 0
+errores. Sin cambios de estilos.
+
 ## Publicación
 
 GitHub Pages sirve la rama `main` desde la raíz (`/`) del repositorio

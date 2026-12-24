@@ -384,18 +384,21 @@ def verificar_index() -> None:
     revisar("04 — Código y transparencia" in crudo,
             "index: sección Código renumerada como 04")
     novedades = re.findall(r'<li class="novedad".*?</li>', crudo, re.S)
-    revisar(len(novedades) == 6, f"index: seis novedades fechadas ({len(novedades)})")
+    revisar(len(novedades) == 7, f"index: siete novedades fechadas ({len(novedades)})")
     fechas_novedades = re.findall(r'<time class="novedad-fecha" datetime="(\d{4}-\d{2}-\d{2})">', crudo)
-    revisar(fechas_novedades == ["2026-12-23", "2026-12-22", "2026-12-20", "2026-12-20", "2026-12-17", "2026-12-16"],
+    revisar(fechas_novedades == ["2026-12-23", "2026-12-23", "2026-12-22", "2026-12-20", "2026-12-20", "2026-12-17", "2026-12-16"],
             f"index: fechas de Novedades verificables ({fechas_novedades})")
     proyectos_novedades = re.findall(r'<p class="novedad-proyecto">(.*?)</p>', crudo)
-    revisar(proyectos_novedades == ["DatherX Academia", "DatherX OS", "Portal DatherX", "MONARCA", "DatherX Academia", "DatherX OS"],
+    revisar(proyectos_novedades == ["DatherX Academia", "DatherX Academia", "DatherX OS", "Portal DatherX", "MONARCA", "DatherX Academia", "DatherX OS"],
             f"index: Novedades cubre los proyectos ({proyectos_novedades})")
-    revisar("Piloto de Informática" in novedades[0] and "CS2023" in novedades[0]
-            and "en construcción" in novedades[0],
+    revisar(all(m in novedades[0] for m in ("Historia", "Filosofía", "Arquitectura", "Economía"))
+            and "Visión" in novedades[0] and "en construcción" in novedades[0],
+            "index: novedad de las cuatro materias y el retiro de Visión, con estado en construcción")
+    revisar("Piloto de Informática" in novedades[1] and "CS2023" in novedades[1]
+            and "en construcción" in novedades[1],
             "index: novedad de Academia con publicación y estado en construcción")
-    revisar("0.5 «Ámbar» arranca sobre Linux From Scratch" in novedades[1]
-            and "BIOS y UEFI" in novedades[1] and "en desarrollo" in novedades[1],
+    revisar("0.5 «Ámbar» arranca sobre Linux From Scratch" in novedades[2]
+            and "BIOS y UEFI" in novedades[2] and "en desarrollo" in novedades[2],
             "index: novedad de OS 0.5 con estado real y sin declararla publicada")
     principios = re.findall(r'<li class="principio".*?<h3>(.*?)</h3>', crudo, re.S)
     nombres_principios = ["Libertad", "Privacidad", "Autonomía", "Excelencia", "Conocimiento", "Creatividad", "Honestidad"]
