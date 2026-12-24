@@ -351,7 +351,14 @@ def verificar_index() -> None:
     for i, (bloque, (nombre, url)) in enumerate(zip(articulos, esperados_articulos), 1):
         revisar(url in bloque and 'class="enlace-proyecto"' in bloque,
                 f"index: tarjeta {i} ({nombre}) tiene CTA a su web")
-    revisar("23 fichas" in crudo and "8 materias" in crudo, "index: Academia declara 23 fichas y 8 materias")
+    revisar("catálogo abierto y en crecimiento" in crudo and "fichas organizadas por materias" in crudo,
+            "index: Academia se describe sin cifras que caduquen")
+    revisar("23 fichas" not in crudo and "8 materias" not in crudo,
+            "index: sin conteos caducos de Academia")
+    revisar(re.search(r'<span class="ac-chip[^"]*">[^<]*<b>', crudo) is None,
+            "index: arte de Academia sin conteos por disciplina")
+    revisar('<span class="etiqueta etiqueta-viva"><i aria-hidden="true"></i>En construcción</span>' in crudo,
+            "index: Academia declara su estado en construcción")
     revisar("0.4.0 «Obsidiana»" in crudo and "0.5 «Ámbar»" in crudo and "en desarrollo" in crudo,
             "index: estado real de DatherX OS (0.4.0 publicada, 0.5 en desarrollo)")
     revisar("Capítulo I" in crudo and "jugable" in crudo, "index: MONARCA Capítulo I jugable")
@@ -377,15 +384,18 @@ def verificar_index() -> None:
     revisar("04 — Código y transparencia" in crudo,
             "index: sección Código renumerada como 04")
     novedades = re.findall(r'<li class="novedad".*?</li>', crudo, re.S)
-    revisar(len(novedades) == 5, f"index: cinco novedades fechadas ({len(novedades)})")
+    revisar(len(novedades) == 6, f"index: seis novedades fechadas ({len(novedades)})")
     fechas_novedades = re.findall(r'<time class="novedad-fecha" datetime="(\d{4}-\d{2}-\d{2})">', crudo)
-    revisar(fechas_novedades == ["2026-12-22", "2026-12-20", "2026-12-20", "2026-12-17", "2026-12-16"],
+    revisar(fechas_novedades == ["2026-12-23", "2026-12-22", "2026-12-20", "2026-12-20", "2026-12-17", "2026-12-16"],
             f"index: fechas de Novedades verificables ({fechas_novedades})")
     proyectos_novedades = re.findall(r'<p class="novedad-proyecto">(.*?)</p>', crudo)
-    revisar(proyectos_novedades == ["DatherX OS", "Portal DatherX", "MONARCA", "DatherX Academia", "DatherX OS"],
+    revisar(proyectos_novedades == ["DatherX Academia", "DatherX OS", "Portal DatherX", "MONARCA", "DatherX Academia", "DatherX OS"],
             f"index: Novedades cubre los proyectos ({proyectos_novedades})")
-    revisar("0.5 «Ámbar» arranca sobre Linux From Scratch" in novedades[0]
-            and "BIOS y UEFI" in novedades[0] and "en desarrollo" in novedades[0],
+    revisar("Piloto de Informática" in novedades[0] and "CS2023" in novedades[0]
+            and "en construcción" in novedades[0],
+            "index: novedad de Academia con publicación y estado en construcción")
+    revisar("0.5 «Ámbar» arranca sobre Linux From Scratch" in novedades[1]
+            and "BIOS y UEFI" in novedades[1] and "en desarrollo" in novedades[1],
             "index: novedad de OS 0.5 con estado real y sin declararla publicada")
     principios = re.findall(r'<li class="principio".*?<h3>(.*?)</h3>', crudo, re.S)
     nombres_principios = ["Libertad", "Privacidad", "Autonomía", "Excelencia", "Conocimiento", "Creatividad", "Honestidad"]

@@ -20,15 +20,19 @@ organización.
   conocimiento y arte, hecho en México y en español de México.
 - Tres proyectos y tres dimensiones: **DatherX OS** (tecnológica, 0.4.0
   «Obsidiana» publicada y 0.5 «Ámbar» en desarrollo sobre LFS), **DatherX
-  Academia** (conocimiento; 23 fichas de 8 materias) y **MONARCA** (artística;
-  Capítulo I «El despertar» jugable).
+  Academia** (conocimiento; catálogo abierto de fichas por materias, en
+  construcción) y **MONARCA** (artística; Capítulo I «El despertar» jugable).
 - Lema institucional: «Tecnología para construir. Conocimiento para comprender.
   Arte para trascender.» La sección «Filosofía» (`#principios`) desarrolla el
   lema y siete principios: Libertad, Privacidad, Autonomía, Excelencia,
   Conocimiento, Creatividad y Honestidad.
 - La sección «Novedades» (`#novedades`) reúne avances fechados y
-  comprobables de los tres proyectos (portal, MONARCA, Academia y OS, incluido
-  el avance de la 0.5 «Ámbar» sobre LFS el 22-12-2026, sin darla por publicada).
+  comprobables de los tres proyectos (portal, MONARCA, Academia y OS, incluida
+  la publicación del piloto de Informática y su auditoría CS2023 el 23-12-2026,
+  y el avance de la 0.5 «Ámbar» sobre LFS el 22-12-2026, sin darla por
+  publicada).
+- Las tarjetas de proyecto y el arte de Academia no llevan conteos de fichas ni
+  de materias: el catálogo crece y la portada no debe quedar desactualizada.
 - La sección «Código y transparencia» (`#codigo`) declara el código propio
   GPL-3.0-or-later, las tipografías SIL OFL 1.1 y los recursos de terceros con
   sus licencias documentadas en cada proyecto.
@@ -124,6 +128,14 @@ ejecutadas: `verifica.py` 159 OK / 0 fallos; navegador Firefox/Marionette 9/9;
 contraste WCAG AA real con muestreo de píxeles de la página renderizada 0
 fallos (mínimo 5.11:1, 1440 px y 500 px con menú abierto; estilos sin cambios
 desde esa medición).
+
+Actualización publicada en `main` el 2026-12-23: la tarjeta, el sello y los
+chips de Academia dejan de mostrar conteos de fichas y materias (para no quedar
+desactualizados cuando crece el catálogo); el sello pasa a «Aprender
+investigando» y la tarjeta indica «En construcción». Se añade la novedad del
+piloto de Informática y la auditoría CS2023 del 23-12. Pruebas: `verifica.py`
+163 OK / 0 fallos; navegador Firefox/Marionette 9/9; `node --check` sin
+errores; `tidy -qe` 0 errores. Contraste sin cambios de estilos de texto.
 
 ## Publicación
 

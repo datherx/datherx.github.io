@@ -300,8 +300,11 @@ def prueba_proyectos(ctx: Ctx):
         ctx.check(urls.count(url) >= 1, f"falta enlace {url}")
     ctx.check(urls.count("https://datherx.github.io/datherx/") == 2, "OS debe estar en tarjeta y pie")
     ctx.check(urls.count("https://datherx.github.io/monarca/") == 2, "MONARCA debe estar en tarjeta y pie")
-    ctx.check("23 fichas" in datos["cards"][1]["texto"] and "8 materias" in datos["cards"][1]["texto"],
-              "Academia sin cifras reales")
+    ctx.check("catálogo abierto" in datos["cards"][1]["texto"] and "por materias" in datos["cards"][1]["texto"]
+              and "23 fichas" not in datos["cards"][1]["texto"],
+              "Academia descrita sin cifras que caduquen")
+    ctx.check("En construcción" in datos["cards"][1]["etiquetas"],
+              "Academia sin su estado en construcción en la tarjeta")
     ctx.check("0.5 «Ámbar»" in datos["cards"][0]["texto"] and "Linux From Scratch" in datos["cards"][0]["texto"],
               "OS sin estado real de la 0.5")
     ctx.check("Capítulo I" in datos["cards"][2]["texto"], "MONARCA sin Capítulo I")
