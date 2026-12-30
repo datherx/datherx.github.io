@@ -142,12 +142,12 @@ def verificar_archivos() -> None:
         "assets/isotipo.svg", "assets/horizontal.svg",
         "assets/favicon-32.png", "assets/isotipo-180.png",
         "assets/og.svg", "assets/og.png",
-        "assets/fuentes/SpaceGrotesk-Light.ttf",
-        "assets/fuentes/SpaceGrotesk-Regular.ttf",
-        "assets/fuentes/SpaceGrotesk-Medium.ttf",
-        "assets/fuentes/SpaceGrotesk-Bold.ttf",
-        "assets/fuentes/Inter-Regular.ttf",
-        "assets/fuentes/Inter-SemiBold.ttf",
+        "assets/fuentes/SpaceGrotesk-Light.woff2",
+        "assets/fuentes/SpaceGrotesk-Regular.woff2",
+        "assets/fuentes/SpaceGrotesk-Medium.woff2",
+        "assets/fuentes/SpaceGrotesk-Bold.woff2",
+        "assets/fuentes/Inter-Regular.woff2",
+        "assets/fuentes/Inter-SemiBold.woff2",
         "assets/fuentes/OFL-SpaceGrotesk.txt",
         "assets/fuentes/OFL-Inter.txt",
         "LICENSE", "README.md", "robots.txt", "sitemap.xml",
@@ -183,17 +183,17 @@ def verificar_svg_fuentes() -> None:
             fallo(f"{rel}: SVG inválido ({exc})")
 
     for rel in (
-        "assets/fuentes/SpaceGrotesk-Light.ttf",
-        "assets/fuentes/SpaceGrotesk-Regular.ttf",
-        "assets/fuentes/SpaceGrotesk-Medium.ttf",
-        "assets/fuentes/SpaceGrotesk-Bold.ttf",
-        "assets/fuentes/Inter-Regular.ttf",
-        "assets/fuentes/Inter-SemiBold.ttf",
+        "assets/fuentes/SpaceGrotesk-Light.woff2",
+        "assets/fuentes/SpaceGrotesk-Regular.woff2",
+        "assets/fuentes/SpaceGrotesk-Medium.woff2",
+        "assets/fuentes/SpaceGrotesk-Bold.woff2",
+        "assets/fuentes/Inter-Regular.woff2",
+        "assets/fuentes/Inter-SemiBold.woff2",
     ):
         ruta = RAIZ / rel
         cabecera = ruta.read_bytes()[:4]
-        revisar(cabecera in (b"\x00\x01\x00\x00", b"true", b"OTTO") and ruta.stat().st_size > 80_000,
-                f"{rel}: fuente TrueType/OpenType ({ruta.stat().st_size} B)")
+        revisar(cabecera == b"wOF2" and ruta.stat().st_size > 20_000,
+                f"{rel}: fuente WOFF2 ({ruta.stat().st_size} B)")
 
     for rel in ("assets/fuentes/OFL-SpaceGrotesk.txt", "assets/fuentes/OFL-Inter.txt"):
         texto = (RAIZ / rel).read_text(encoding="utf-8")
@@ -230,9 +230,9 @@ def verificar_index() -> None:
     revisar(meta_prop(doc, "og:locale") == "es_MX", "index: og:locale es_MX")
     revisar('hreflang="es-MX"' in crudo and 'hreflang="x-default"' in crudo, "index: hreflang es-MX y x-default")
     revisar('name="theme-color" content="#0B0B0C"' in crudo, "index: theme-color ónix")
-    revisar(re.search(r'css/portal\.css\?v=5', crudo) is not None, "index: CSS versionado (?v=5)")
+    revisar(re.search(r'css/portal\.css\?v=6', crudo) is not None, "index: CSS versionado (?v=6)")
     preloads = [d.get("href", "") for t, d in doc.etiquetas if t == "link" and "preload" in d.get("rel", "").split()]
-    revisar("assets/fuentes/SpaceGrotesk-Medium.ttf" in preloads and "assets/fuentes/Inter-Regular.ttf" in preloads,
+    revisar("assets/fuentes/SpaceGrotesk-Medium.woff2" in preloads and "assets/fuentes/Inter-Regular.woff2" in preloads,
             "index: precarga de las dos fuentes principales")
 
     # JSON-LD
@@ -469,7 +469,7 @@ def verificar_404() -> None:
     revisar("Volver al inicio" in crudo and "Ver los proyectos" in crudo, "404: acciones de recuperación")
     revisar(not (RAIZ / "assets/favicon-32.png").exists() or '/assets/favicon-32.png' in crudo,
             "404: usa rutas absolutas para servirse en cualquier ruta")
-    revisar("/css/portal.css?v=5" in crudo, "404: CSS versionado (?v=5)")
+    revisar("/css/portal.css?v=6" in crudo, "404: CSS versionado (?v=6)")
     revisar('>Filosofía</a>' in crudo, "404: navegación usa Filosofía")
     revisar('/#novedades' in crudo and '>Novedades</a>' in crudo, "404: navegación incluye Novedades")
 

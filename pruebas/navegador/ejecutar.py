@@ -173,7 +173,7 @@ def prueba_carga(ctx: Ctx):
     errores = [f for f in datos["cargadas"] if f.endswith("error")]
     ctx.check(not errores, f"fuentes con error: {errores}")
     ctx.igual(sorted(datos["preloads"]),
-              ["assets/fuentes/Inter-Regular.ttf", "assets/fuentes/SpaceGrotesk-Medium.ttf"],
+              ["assets/fuentes/Inter-Regular.woff2", "assets/fuentes/SpaceGrotesk-Medium.woff2"],
               "precarga de fuentes principales")
     ctx.check(datos["inner"][0] >= 1200, f"ventana de escritorio inesperada: {datos['inner']}")
 
