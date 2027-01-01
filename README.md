@@ -7,7 +7,7 @@ Presenta y enlaza los tres proyectos independientes de DatherX:
 | Proyecto | Web | Repositorio |
 | --- | --- | --- |
 | DatherX OS | <https://datherx.github.io/datherx/> | <https://github.com/datherx/datherx> |
-| DatherX Academia | <https://datherx.github.io/datherx/academy/> | <https://github.com/datherx/datherx> |
+| DatherX Academia | <https://datherx.github.io/datherx/academia/> | <https://github.com/datherx/datherx> |
 | MONARCA | <https://datherx.github.io/monarca/> | <https://github.com/datherx/monarca> |
 
 Este portal no reemplaza ni mueve las webs de los proyectos: cada una sigue

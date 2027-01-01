@@ -270,7 +270,7 @@ def prueba_proyectos(ctx: Ctx):
     """)
     esperado = [
         ("DatherX OS", "https://datherx.github.io/datherx/", "Conocer DatherX OS"),
-        ("DatherX Academia", "https://datherx.github.io/datherx/academy/", "Explorar la Academia"),
+        ("DatherX Academia", "https://datherx.github.io/datherx/academia/", "Explorar la Academia"),
         ("MONARCA", "https://datherx.github.io/monarca/", "Jugar MONARCA"),
     ]
     ctx.igual(len(datos["cards"]), 3, "tarjetas de proyecto")
@@ -293,7 +293,7 @@ def prueba_proyectos(ctx: Ctx):
     ctx.igual(hosts, {"datherx.github.io", "github.com"}, "hosts enlazados")
     ctx.check(all(e["proto"] == "https:" for e in datos["enlaces"]), "enlaces sin HTTPS")
     urls = [e["href"] for e in datos["enlaces"]]
-    for url in ("https://datherx.github.io/datherx/", "https://datherx.github.io/datherx/academy/",
+    for url in ("https://datherx.github.io/datherx/", "https://datherx.github.io/datherx/academia/",
                 "https://datherx.github.io/monarca/", "https://github.com/datherx/datherx",
                 "https://github.com/datherx/monarca", "https://github.com/datherx/datherx.github.io",
                 "https://github.com/datherx"):

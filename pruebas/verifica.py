@@ -320,7 +320,7 @@ def verificar_index() -> None:
 
     permitidos = {
         "https://datherx.github.io/datherx/",
-        "https://datherx.github.io/datherx/academy/",
+        "https://datherx.github.io/datherx/academia/",
         "https://datherx.github.io/monarca/",
         "https://github.com/datherx",
         "https://github.com/datherx/datherx",
@@ -332,7 +332,7 @@ def verificar_index() -> None:
     revisar(not no_permitidos, "index: todos los enlaces externos son de DatherX" + (f" (sobran: {no_permitidos})" if no_permitidos else ""))
     productos = {
         "DatherX OS": "https://datherx.github.io/datherx/",
-        "DatherX Academia": "https://datherx.github.io/datherx/academy/",
+        "DatherX Academia": "https://datherx.github.io/datherx/academia/",
         "MONARCA": "https://datherx.github.io/monarca/",
     }
     for nombre, url in productos.items():
@@ -345,7 +345,7 @@ def verificar_index() -> None:
     revisar(len(articulos) == 3, f"index: tres tarjetas de proyecto ({len(articulos)})")
     esperados_articulos = [
         ("DatherX OS", "https://datherx.github.io/datherx/"),
-        ("DatherX Academia", "https://datherx.github.io/datherx/academy/"),
+        ("DatherX Academia", "https://datherx.github.io/datherx/academia/"),
         ("MONARCA", "https://datherx.github.io/monarca/"),
     ]
     for i, (bloque, (nombre, url)) in enumerate(zip(articulos, esperados_articulos), 1):
